@@ -2,6 +2,98 @@
   "projects": [
     {
       "id": "01",
+      "title": "JAMES'S ANATOMY",
+      "description": "netter x ta2 anatomy flashcard pwa for medical exams",
+      "tags": [
+        "Anatomy",
+        "PWA",
+        "Medical"
+      ],
+      "link": "https://james-anatomy-web.vercel.app",
+      "repo_link": "https://github.com/alchemist4real/james-anatomy-web"
+    },
+    {
+      "id": "02",
+      "title": "ALLTRUTH4REAL",
+      "description": "privacy-first scientific knowledge vault & universal ai connector",
+      "tags": [
+        "Research-OS",
+        "AI-Connector",
+        "TypeScript"
+      ],
+      "link": "https://alltruth4real.vercel.app"
+    },
+    {
+      "id": "03",
+      "title": "THISNOTAFUCKINMUSIC",
+      "description": "win98 dual-hand gesture synth, dj console & lo-fi camcorder",
+      "tags": [
+        "WebAudio",
+        "MediaPipe",
+        "Win98"
+      ],
+      "link": "https://thisnotafuckinmusic.vercel.app",
+      "repo_link": "https://github.com/alchemist4real/thisnotafuckinmusic"
+    },
+    {
+      "id": "04",
+      "title": "RUANGROBIN",
+      "description": "pure typographic a4 monograph & quiet poetry platform",
+      "tags": [
+        "Typography",
+        "Monograph",
+        "Editorial"
+      ],
+      "link": "https://ruangrobin.vercel.app",
+      "repo_link": "https://github.com/alchemist4real/ruangrobin"
+    },
+    {
+      "id": "05",
+      "title": "PMC BBI",
+      "description": "digital medical survey for hypertension & metabolic syndrome",
+      "tags": [
+        "Medical",
+        "Survey",
+        "Next.js"
+      ],
+      "link": "https://pmc-bbi.vercel.app"
+    },
+    {
+      "id": "06",
+      "title": "ARCHIVE4FREE",
+      "description": "search & download across 163 public domain vaults with epub to pdf",
+      "tags": [
+        "PDF",
+        "Archive",
+        "Utility"
+      ],
+      "link": "https://archive4free.vercel.app"
+    },
+    {
+      "id": "07",
+      "title": "GAMBLING WITH PRINCENCIT",
+      "description": "pathology flashcard web app with controller & shuffle modes",
+      "tags": [
+        "Pathology",
+        "Flashcards",
+        "Medical"
+      ],
+      "link": "https://gamblingwithprincencit.vercel.app",
+      "repo_link": "https://github.com/alchemist4real/gamblingwithprincencit"
+    },
+    {
+      "id": "08",
+      "title": "FILEPUNYAROBIN",
+      "description": "pin-protected pdf short link generator with expiry locks",
+      "tags": [
+        "PDF",
+        "Security",
+        "Short-Link"
+      ],
+      "link": "https://filepunyarobin.vercel.app"
+    },
+    {
+      "id": "09",
       "title": "REMOTE4REAL",
       "description": "ultra-low latency wireless pc touchpad & gamepad controller",
       "tags": [
@@ -13,55 +105,63 @@
       "repo_link": "https://github.com/alchemist4real/REMOTE4REAL"
     },
     {
-      "id": "02",
+      "id": "10",
       "title": "ALCHEMIST4REAL",
-      "description": "portfolio architecture, identity card & brutalist core",
+      "description": "portfolio architecture, modular warehouse & dual-identity core",
       "tags": [
         "Identity",
         "Portfolio",
-        "Brutalist"
+        "Three.js"
       ],
       "link": "https://alchemist4real.vercel.app",
       "repo_link": "https://github.com/alchemist4real/alchemist4real"
     },
     {
-      "id": "03",
-      "title": "BEENHOLLOW",
-      "description": "ephemeral p2p file & real-time message sharing",
+      "id": "11",
+      "title": "GITROUTER",
+      "description": "github & google drive virtual encrypted disk storage router",
       "tags": [
-        "P2P",
-        "File-Sharing",
-        "Real-Time"
+        "Storage",
+        "Encryption",
+        "TypeScript"
       ],
-      "link": "https://beenhollow.vercel.app",
-      "repo_link": "https://github.com/alchemist4real/BEENHOLLOW"
+      "link": "https://gitrouter-one.vercel.app"
     },
     {
-      "id": "04",
-      "title": "PHOTOBOOTH APP MAPLE 2026",
-      "description": "interactive digital photobooth & event photo app",
+      "id": "12",
+      "title": "SARTONO",
+      "description": "voice-first ai oral exam simulator for medical students",
       "tags": [
-        "Photobooth",
-        "Canvas-API",
-        "CIMSA"
+        "AI-Tutor",
+        "SOCA",
+        "Medical"
       ],
-      "link": "https://photoboothapp-maple2026.vercel.app",
-      "repo_link": "https://github.com/alchemist4real/PHOTOBOOTHAPP-MAPLE2026"
+      "link": "https://sartono.vercel.app"
     },
     {
-      "id": "05",
-      "title": "MARKITDOWN IN WEB",
-      "description": "multi-format document to markdown web converter",
+      "id": "13",
+      "title": "BEENCRYPTED",
+      "description": "zero-knowledge client-side aes-256-gcm encryption vault",
       "tags": [
-        "Markdown",
-        "Converter",
-        "Utility"
+        "Crypto",
+        "AES-256",
+        "Security"
       ],
-      "link": "https://markitdowninweb.vercel.app",
-      "repo_link": "https://github.com/alchemist4real/markitdowninweb"
+      "link": "https://beencrypted.vercel.app"
     },
     {
-      "id": "06",
+      "id": "14",
+      "title": "DOCTOR TABLET",
+      "description": "digital clinical workspace & private medical knowledge base",
+      "tags": [
+        "Medical",
+        "Workspace",
+        "Obsidian"
+      ],
+      "link": "https://doctortablet.vercel.app"
+    },
+    {
+      "id": "15",
       "title": "MR CAPSULES",
       "description": "comprehensive medical study platform & lecture archive",
       "tags": [
@@ -73,7 +173,54 @@
       "repo_link": "https://github.com/alchemist4real/MR-CAPSULES"
     },
     {
-      "id": "07",
+      "id": "16",
+      "title": "PHD BIOENGINEERING ROADMAP",
+      "description": "academic trajectory roadmap for bioengineering & medtech",
+      "tags": [
+        "Academic",
+        "Bioengineering",
+        "Roadmap"
+      ],
+      "link": "https://phd-bioengineering-roadmap.vercel.app/"
+    },
+    {
+      "id": "17",
+      "title": "BEENHOLLOW",
+      "description": "ephemeral p2p file & real-time message sharing",
+      "tags": [
+        "P2P",
+        "File-Sharing",
+        "Real-Time"
+      ],
+      "link": "https://beenhollow.vercel.app",
+      "repo_link": "https://github.com/alchemist4real/BEENHOLLOW"
+    },
+    {
+      "id": "18",
+      "title": "PHOTOBOOTH APP MAPLE 2026",
+      "description": "interactive digital photobooth & burnout assessment app",
+      "tags": [
+        "Photobooth",
+        "Canvas-API",
+        "CIMSA"
+      ],
+      "link": "https://photoboothapp-maple2026.vercel.app",
+      "repo_link": "https://github.com/alchemist4real/PHOTOBOOTHAPP-MAPLE2026"
+    },
+    {
+      "id": "19",
+      "title": "MARKITDOWN IN WEB",
+      "description": "multi-format document to markdown web converter",
+      "tags": [
+        "Markdown",
+        "Converter",
+        "Utility"
+      ],
+      "link": "https://markitdowninweb.vercel.app",
+      "repo_link": "https://github.com/alchemist4real/markitdowninweb"
+    },
+    {
+      "id": "20",
       "title": "HIPERTENSI MENGINTAI GEN Z",
       "description": "interactive hypertension education platform for gen z",
       "tags": [
@@ -85,7 +232,7 @@
       "repo_link": "https://github.com/alchemist4real/hipertensimengintaigenz"
     },
     {
-      "id": "08",
+      "id": "21",
       "title": "SAY NO TO CHOLESTEROL",
       "description": "interactive cholesterol & cardiovascular education",
       "tags": [
@@ -97,7 +244,7 @@
       "repo_link": "https://github.com/alchemist4real/saynotocholestrol"
     },
     {
-      "id": "09",
+      "id": "22",
       "title": "#FuckAllRapist",
       "description": "anti-sexual violence & bystander action guide",
       "tags": [
@@ -109,7 +256,7 @@
       "repo_link": "https://github.com/alchemist4real/fuckallrapist"
     },
     {
-      "id": "10",
+      "id": "23",
       "title": "#SayNoToDrugs",
       "description": "interactive drug education & certification simulator",
       "tags": [
@@ -121,7 +268,7 @@
       "repo_link": "https://github.com/alchemist4real/saynotodrugs"
     },
     {
-      "id": "11",
+      "id": "24",
       "title": "AETHERIAL",
       "description": "spatial cognition assessment & mental rotation exercise",
       "tags": [
@@ -133,7 +280,7 @@
       "repo_link": "https://github.com/alchemist4real/aetherial"
     },
     {
-      "id": "12",
+      "id": "25",
       "title": "BEENCODE",
       "description": "industrial matrix encoder & terminal utility",
       "tags": [
@@ -145,7 +292,7 @@
       "repo_link": "https://github.com/alchemist4real/beencode"
     },
     {
-      "id": "13",
+      "id": "26",
       "title": "NUTRI SOY BY ALTAF",
       "description": "ai nutrition coach & qr redemption habit tracker",
       "tags": [
@@ -157,7 +304,7 @@
       "repo_link": "https://github.com/alchemist4real/soyproteinbyaltaf"
     },
     {
-      "id": "14",
+      "id": "27",
       "title": "PRISMA RDK GUIDE",
       "description": "blockchain prescription verification architecture",
       "tags": [
@@ -169,7 +316,7 @@
       "repo_link": "https://github.com/alchemist4real/prisma-rdk-guide"
     },
     {
-      "id": "15",
+      "id": "28",
       "title": "MSG FROM ORACLE",
       "description": "sarcastic ai oracle analyzing news & market odds",
       "tags": [
@@ -181,7 +328,7 @@
       "repo_link": "https://github.com/alchemist4real/msgfromoracle"
     },
     {
-      "id": "16",
+      "id": "29",
       "title": "NOSMOKE",
       "description": "nicotine urge regulation & cessation landing page",
       "tags": [
@@ -193,7 +340,7 @@
       "repo_link": "https://github.com/alchemist4real/nosmoke"
     },
     {
-      "id": "17",
+      "id": "30",
       "title": "BEENTEXTER",
       "description": "tactile retro-calculator style text generator",
       "tags": [
@@ -205,7 +352,7 @@
       "repo_link": "https://github.com/alchemist4real/beentexter"
     },
     {
-      "id": "18",
+      "id": "31",
       "title": "BEENBOXD",
       "description": "ai-assisted letterboxd movie logger & exporter",
       "tags": [
@@ -217,91 +364,7 @@
       "repo_link": "https://github.com/alchemist4real/beenboxd"
     },
     {
-      "id": "19",
-      "title": "DR. BEEN",
-      "description": "ai clinical diagnostic assistant & medical agent",
-      "tags": [
-        "AI",
-        "Clinical",
-        "Diagnostics"
-      ],
-      "link": "https://dr-been.vercel.app/",
-      "repo_link": "https://github.com/alchemist4real/dr-been"
-    },
-    {
-      "id": "20",
-      "title": "DOCTOR TABLET",
-      "description": "digital clinical workspace for bedside medical consults",
-      "tags": [
-        "Medical",
-        "Workspace",
-        "EHR"
-      ],
-      "link": "https://doctortablet.vercel.app/",
-      "repo_link": "https://github.com/alchemist4real/doctortablet"
-    },
-    {
-      "id": "21",
-      "title": "PHD BIOENGINEERING ROADMAP",
-      "description": "academic trajectory roadmap for bioengineering & medtech",
-      "tags": [
-        "Academic",
-        "Bioengineering",
-        "Roadmap"
-      ],
-      "link": "https://phd-bioengineering-roadmap.vercel.app/",
-      "repo_link": "https://github.com/alchemist4real/phd-bioengineering-roadmap"
-    },
-    {
-      "id": "22",
-      "title": "LONGLIFEHISTO",
-      "description": "interactive histology simulator for tissue identification",
-      "tags": [
-        "Histology",
-        "Medical",
-        "Simulation"
-      ],
-      "link": "https://longlifehisto.vercel.app/",
-      "repo_link": "https://github.com/alchemist4real/longlifehisto"
-    },
-    {
-      "id": "23",
-      "title": "DERMAMAXXING",
-      "description": "skin intelligence system for dermatology anamnesis",
-      "tags": [
-        "Dermatology",
-        "Skincare",
-        "System"
-      ],
-      "link": "https://dermamaxxing.vercel.app/",
-      "repo_link": "https://github.com/alchemist4real/dermamaxxing"
-    },
-    {
-      "id": "24",
-      "title": "COOK WITH ALCHEMIST",
-      "description": "culinary masterclass app & experimental recipe lab",
-      "tags": [
-        "Masterclass",
-        "Lab",
-        "Culinary"
-      ],
-      "link": "https://cookwithalchemist4real.vercel.app/",
-      "repo_link": "https://github.com/alchemist4real/cookwithalchemist4real"
-    },
-    {
-      "id": "25",
-      "title": "LIMITLESS OMNIPRESENT",
-      "description": "interactive gpu particle physics visual simulation",
-      "tags": [
-        "GPU-Particles",
-        "Simulation",
-        "Interactive"
-      ],
-      "link": "https://zenlimitless.vercel.app/",
-      "repo_link": "https://github.com/alchemist4real/zenlimitless"
-    },
-    {
-      "id": "26",
+      "id": "32",
       "title": "174 ARCHIVE",
       "description": "dark brutalist digital archive & desktop simulation",
       "tags": [
@@ -309,13 +372,35 @@
         "Supabase",
         "Spotify"
       ],
-      "link": "https://174-three.vercel.app/",
-      "repo_link": "https://github.com/alchemist4real/174-three"
+      "link": "https://174-three.vercel.app/"
+    },
+    {
+      "id": "33",
+      "title": "DERMAMAXXING",
+      "description": "skin intelligence system for dermatology anamnesis",
+      "tags": [
+        "Dermatology",
+        "Skincare",
+        "System"
+      ],
+      "link": "https://dermamaxxing.vercel.app/"
     }
   ],
   "extensions": [
     {
       "id": "EXT-01",
+      "title": "FREEHAND4REAL",
+      "description": "ai hand gesture & air cursor controller for chrome & edge",
+      "tags": [
+        "Chrome-Extension",
+        "Gesture-AI",
+        "Cursor"
+      ],
+      "link": "https://github.com/alchemist4real/freehand4real",
+      "repo_link": "https://github.com/alchemist4real/freehand4real"
+    },
+    {
+      "id": "EXT-02",
       "title": "OMNIFORM AUTOFILLER",
       "description": "google forms autofill extension with react-safe injection",
       "tags": [
@@ -327,7 +412,7 @@
       "repo_link": "https://github.com/alchemist4real/OmniForm-Autofiller"
     },
     {
-      "id": "EXT-02",
+      "id": "EXT-03",
       "title": "PEERASSESS NINJA",
       "description": "google forms automation tool for peer assessments",
       "tags": [
@@ -339,7 +424,7 @@
       "repo_link": "https://github.com/alchemist4real/PeerAssess-Ninja"
     },
     {
-      "id": "EXT-03",
+      "id": "EXT-04",
       "title": "TIMEMARU",
       "description": "productivity suite with interactive pixel art demon",
       "tags": [
@@ -349,37 +434,120 @@
       ],
       "link": "https://github.com/alchemist4real/timemaru",
       "repo_link": "https://github.com/alchemist4real/timemaru"
-    },
-    {
-      "id": "GH-OMN",
-      "title": "OMNIFORM AUTOFILLER",
-      "description": "gform dominator: ekstensi autofill canggih dengan react-safe injection",
-      "tags": [
-        "JavaScript"
-      ],
-      "link": "https://github.com/alchemist4real/OmniForm-Autofiller"
-    },
-    {
-      "id": "GH-PEE",
-      "title": "PEERASSESS NINJA",
-      "description": "ekstensi untuk membasmi kebosanan evaluasi peer assessment di google forms",
-      "tags": [
-        "JavaScript"
-      ],
-      "link": "https://github.com/alchemist4real/PeerAssess-Ninja"
-    },
-    {
-      "id": "GH-TIM",
-      "title": "TIMEMARU",
-      "description": "browser extension merging daily productivity tools with an interactive, screen-roaming pixel art demon",
-      "tags": [
-        "Code"
-      ],
-      "link": "https://github.com/alchemist4real/timemaru"
     }
   ],
-  "research": [],
+  "research": [
+    {
+      "id": "R01",
+      "title": "FASCIA 2026: WJ-MSC EXOSOME HYDROGEL",
+      "description": "valorisasi limbah biomedis tali pusat melalui eksosom wj-msc dalam thermo-responsive hydrogel untuk endometriosis",
+      "tags": [
+        "Endometriosis",
+        "WJ-MSC",
+        "Hydrogel"
+      ],
+      "file_name": "fascia-2026-wj-msc-endometriosis.md",
+      "competition": "FASCIA 2026 (Festival Science Competition)",
+      "status": "Peserta",
+      "organizer": "MEDISCO, Fakultas Kedokteran Universitas Hang Tuah (FK UHT) Surabaya",
+      "authors": "Arkaan Arrasyid Sasanto, Tyanaya Rahma, dan Ahmad Muqorrobin",
+      "date": "Pendaftaran s.d. 14 Jan 2026 · Pengumuman Feb 2026"
+    },
+    {
+      "id": "R02",
+      "title": "RDK UGM 1447H: PRISMA ANTIBIOTIK",
+      "description": "platform resep interkoneksi sistem manajemen antibiotik berbasis blockchain untuk mencegah resistensi antimikroba",
+      "tags": [
+        "Blockchain",
+        "AMR",
+        "PRISMA"
+      ],
+      "file_name": "rdk-ugm-1447h-prisma-antibiotik.md",
+      "competition": "Lomba Esai RDK UGM 1447 H",
+      "status": "Peserta",
+      "organizer": "Ramadhan Di Kampus (RDK) UGM 1447 H · Jama'ah Shalahuddin / Masjid Kampus UGM",
+      "authors": "Individu · Ahmad Muqorrobin",
+      "date": "Pendaftaran 25 Des 2025 – 22 Jan 2026 · Final 14 Feb 2026 · Pengumuman 1 Mar 2026"
+    },
+    {
+      "id": "R03",
+      "title": "EPIDEMIC 2026: NEPHROPATH CKD",
+      "description": "ekosistem kesehatan digital skrining dini penyakit ginjal kronik berbasis pemeriksaan uacr di fktp/prolanis",
+      "tags": [
+        "CKD",
+        "UACR",
+        "PROLANIS"
+      ],
+      "file_name": "epidemic-2026-nephropath-ckd.md",
+      "competition": "EPIDEMIC 2026 (Epidemiology in Action)",
+      "status": "Peserta",
+      "organizer": "Fakultas Kesehatan Masyarakat Universitas Indonesia (FKM UI)",
+      "authors": "Anidhita Rahmazayanti (Ketua), Sigit Prambudi, dan Ahmad Muqorrobin",
+      "date": "Pendaftaran Gelombang II 30 Jun – 9 Jul 2026"
+    }
+  ],
+  "certificates": [],
   "repos": [
+    {
+      "id": "GH-MIN",
+      "title": "BEEN MINER",
+      "description": "lightweight windows desktop crypto-mining workstation manager",
+      "tags": [
+        "C#",
+        "Desktop",
+        "Crypto"
+      ],
+      "link": "https://github.com/alchemist4real/been-miner",
+      "repo_link": "https://github.com/alchemist4real/been-miner"
+    },
+    {
+      "id": "GH-TEM",
+      "title": "TEMA",
+      "description": "autonomous editorial motion graphics & video synthesis agent",
+      "tags": [
+        "Video-Agent",
+        "Motion",
+        "JavaScript"
+      ],
+      "link": "https://github.com/alchemist4real/TEMA",
+      "repo_link": "https://github.com/alchemist4real/TEMA"
+    },
+    {
+      "id": "GH-JOK",
+      "title": "DR. JOKER",
+      "description": "autonomous practical exam reverse-engineering & prediction swarm",
+      "tags": [
+        "Python",
+        "Multi-Agent",
+        "Medical"
+      ],
+      "link": "https://github.com/alchemist4real/dr-joker",
+      "repo_link": "https://github.com/alchemist4real/dr-joker"
+    },
+    {
+      "id": "GH-AGY",
+      "title": "AGY RIG",
+      "description": "multi-account dock, parallel runner & quota monitor for antigravity",
+      "tags": [
+        "PowerShell",
+        "Antigravity",
+        "CLI"
+      ],
+      "link": "https://github.com/alchemist4real/agy-rig",
+      "repo_link": "https://github.com/alchemist4real/agy-rig"
+    },
+    {
+      "id": "GH-LOG",
+      "title": "LOGBOOK 3.1 SKILL",
+      "description": "medical pbl logbook expert skill with 7 quality guardrails",
+      "tags": [
+        "Medical",
+        "PBL",
+        "AI-Skill"
+      ],
+      "link": "https://github.com/alchemist4real/logbook-3-1-skill",
+      "repo_link": "https://github.com/alchemist4real/logbook-3-1-skill"
+    },
     {
       "id": "GH-SOA",
       "title": "SOAL GANJIL GENAP",
@@ -391,169 +559,6 @@
       ],
       "link": "https://github.com/alchemist4real/soalganjilgenap",
       "repo_link": "https://github.com/alchemist4real/soalganjilgenap"
-    },
-    {
-      "id": "GH-MR-",
-      "title": "MR CAPSULES",
-      "description": "learning platform initiated in august 2025, evolving from simple html files shared among friends to a web-based iframe platform. what began as a collection of previous years' study materials has grown into a comprehensive resource featuring lecture notes, question banks, and faculty presentation slides",
-      "tags": [
-        "HTML"
-      ],
-      "link": "https://mr-capsules.vercel.app"
-    },
-    {
-      "id": "GH-ALC",
-      "title": "ALCHEMIST4REAL",
-      "description": "open source repository for alchemist4real",
-      "tags": [
-        "HTML"
-      ],
-      "link": "https://alchemist4real.vercel.app"
-    },
-    {
-      "id": "GH-BEE",
-      "title": "BEENHOLLOW",
-      "description": "ephemeral p2p file and message sharing directly into the void",
-      "tags": [
-        "JavaScript"
-      ],
-      "link": "https://beenhollow.vercel.app"
-    },
-    {
-      "id": "GH-PHO",
-      "title": "PHOTOBOOTHAPP MAPLE2026",
-      "description": "interactive photobooth & academic burnout assessment web app for maple 2026 by cimsa unsoed",
-      "tags": [
-        "burnout-assessment",
-        "canvas-api"
-      ],
-      "link": "https://photoboothapp-maple2026.vercel.app"
-    },
-    {
-      "id": "GH-MAR",
-      "title": "MARKITDOWNINWEB",
-      "description": "open source repository for markitdowninweb",
-      "tags": [
-        "HTML"
-      ],
-      "link": "https://markitdowninweb.vercel.app"
-    },
-    {
-      "id": "GH-HIP",
-      "title": "HIPERTENSIMENGINTAIGENZ",
-      "description": "open source repository for hipertensimengintaigenz",
-      "tags": [
-        "JavaScript"
-      ],
-      "link": "https://github.com/alchemist4real/hipertensimengintaigenz"
-    },
-    {
-      "id": "GH-SAY",
-      "title": "SAYNOTOCHOLESTROL",
-      "description": "open source repository for saynotocholestrol",
-      "tags": [
-        "HTML"
-      ],
-      "link": "https://github.com/alchemist4real/saynotocholestrol"
-    },
-    {
-      "id": "GH-FUC",
-      "title": "FUCKALLRAPIST",
-      "description": "open source repository for fuckallrapist",
-      "tags": [
-        "HTML"
-      ],
-      "link": "https://github.com/alchemist4real/fuckallrapist"
-    },
-    {
-      "id": "GH-SAY",
-      "title": "SAYNOTODRUGS",
-      "description": "open source repository for saynotodrugs",
-      "tags": [
-        "HTML"
-      ],
-      "link": "https://github.com/alchemist4real/saynotodrugs"
-    },
-    {
-      "id": "GH-AET",
-      "title": "AETHERIAL",
-      "description": "open source repository for aetherial",
-      "tags": [
-        "JavaScript"
-      ],
-      "link": "https://github.com/alchemist4real/aetherial"
-    },
-    {
-      "id": "GH-BEE",
-      "title": "BEENCODE",
-      "description": "open source repository for beencode",
-      "tags": [
-        "JavaScript"
-      ],
-      "link": "https://github.com/alchemist4real/beencode"
-    },
-    {
-      "id": "GH-SOY",
-      "title": "SOYPROTEINBYALTAF",
-      "description": "personalized ai nutrition coaching and habit tracking powered by physical product qr code redemptions",
-      "tags": [
-        "TypeScript"
-      ],
-      "link": "https://soyproteinbyaltaf.vercel.app"
-    },
-    {
-      "id": "GH-PRI",
-      "title": "PRISMA RDK GUIDE",
-      "description": "blockchain-powered health chain system designed to prevent antibiotic double-redeeming and mitigate antimicrobial resistance",
-      "tags": [
-        "HTML"
-      ],
-      "link": "https://prisma-rdk-guide.vercel.app"
-    },
-    {
-      "id": "GH-SOA",
-      "title": "SOALGANJILGENAP",
-      "description": "minimal tool to generate odd-even speed accuracy tests for psychological exam preparation",
-      "tags": [
-        "Code"
-      ],
-      "link": "https://github.com/alchemist4real/soalganjilgenap"
-    },
-    {
-      "id": "GH-MSG",
-      "title": "MSGFROMORACLE",
-      "description": "sarcastic ai oracle that feeds on your futile wishes, real-time news, and market odds to weave poetic desolation",
-      "tags": [
-        "HTML"
-      ],
-      "link": "https://msgfromoracle.vercel.app"
-    },
-    {
-      "id": "GH-NOS",
-      "title": "NOSMOKE",
-      "description": "science-backed minimalist landing page addressing nicotine automaticity and urge regulation",
-      "tags": [
-        "HTML"
-      ],
-      "link": "https://nosmoke-six.vercel.app"
-    },
-    {
-      "id": "GH-BEE",
-      "title": "BEENTEXTER",
-      "description": "brutalist retro-calculator style text generator with tactile vintage web aesthetics",
-      "tags": [
-        "HTML"
-      ],
-      "link": "https://beentexter.vercel.app"
-    },
-    {
-      "id": "GH-BEE",
-      "title": "BEENBOXD",
-      "description": "ai-powered letterboxd logger and csv exporter with a slick glassmorphic interface",
-      "tags": [
-        "HTML"
-      ],
-      "link": "https://beenboxd.vercel.app"
     }
   ]
 }

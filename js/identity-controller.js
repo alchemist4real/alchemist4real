@@ -99,7 +99,31 @@ class IdentityController {
       this.activeKey = null;
     }
 
-    this.render();
+    if (typeof document !== 'undefined') {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => this.render(), { once: true });
+      } else {
+        this.render();
+      }
+    }
+  }
+
+  utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binStr = '';
+    for (let i = 0; i < bytes.length; i++) {
+      binStr += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binStr);
+  }
+
+  base64ToUtf8(b64) {
+    const binStr = atob(b64);
+    const bytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) {
+      bytes[i] = binStr.charCodeAt(i);
+    }
+    return new TextDecoder().decode(bytes);
   }
 
   async validateToken(tokenStr) {
@@ -108,7 +132,7 @@ class IdentityController {
       let isRecruiterToken = true;
 
       try {
-        const jsonStr = atob(tokenStr);
+        const jsonStr = this.base64ToUtf8(tokenStr);
         const payload = JSON.parse(jsonStr);
 
         if (payload && payload.exp) {
@@ -165,7 +189,31 @@ class IdentityController {
       window.history.replaceState({}, document.title, window.location.pathname);
     }
     this.triggerTransmuteEffect();
-    this.render();
+    if (typeof document !== 'undefined') {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => this.render(), { once: true });
+      } else {
+        this.render();
+      }
+    }
+  }
+
+  utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binStr = '';
+    for (let i = 0; i < bytes.length; i++) {
+      binStr += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binStr);
+  }
+
+  base64ToUtf8(b64) {
+    const binStr = atob(b64);
+    const bytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) {
+      bytes[i] = binStr.charCodeAt(i);
+    }
+    return new TextDecoder().decode(bytes);
   }
 
   generateRecruiterToken(recipientName = "Recruiter", daysValid = 30) {
@@ -177,7 +225,7 @@ class IdentityController {
       created: new Date().toISOString().split('T')[0]
     };
     const jsonStr = JSON.stringify(payload);
-    const tokenStr = btoa(jsonStr);
+    const tokenStr = this.utf8ToBase64(jsonStr);
     const origin = (typeof window !== 'undefined' && window.location && window.location.origin) ? (window.location.origin + window.location.pathname) : 'https://alchemist4real.vercel.app/';
     const fullUrl = `${origin}?access_token=${encodeURIComponent(tokenStr)}`;
     return { tokenStr, fullUrl, expDate: new Date(expSec * 1000).toLocaleDateString() };
@@ -243,7 +291,7 @@ class IdentityController {
       if (handleEl) handleEl.textContent = "Alchemist4real's Page";
       if (heroHandleEl) heroHandleEl.textContent = data.name;
       if (footerBrandEl) footerBrandEl.textContent = data.name;
-      if (footerCopyrightEl) footerCopyrightEl.textContent = `© 2025 ${data.name} | Co-architect Sir. Yaon (@ghaffarsyafiq-arch)`;
+      if (footerCopyrightEl) footerCopyrightEl.textContent = `© 2026 ${data.name} | Co-architect Sir. Yaon (@ghaffarsyafiq-arch)`;
       if (badgeEl) badgeEl.textContent = data.status || `BIB 2025 Awardee -- Sem 3`;
       if (orgLabel) orgLabel.textContent = 'Alchemist4real';
       if (roleEl) roleEl.textContent = data.role || 'Undergraduate Medical Student';
@@ -255,7 +303,7 @@ class IdentityController {
       // Show decrypted private photo in verified mode
       if (photoReal) {
         photoReal.src = data.photo || 'assets/public-photo-v2.jpg';
-        photoReal.alt = data.name;
+        photoReal.alt = data.name || 'Verified Identity';
       }
       if (photoLabel) photoLabel.textContent = 'VERIFIED';
       
@@ -263,7 +311,7 @@ class IdentityController {
         bioEl.textContent = data.bio;
       }
 
-      if (verifiedBadgeRow) {
+      if (verifiedBadgeRow && Array.isArray(data.badges)) {
         verifiedBadgeRow.style.display = 'flex';
         verifiedBadgeRow.innerHTML = data.badges.map(b => 
           `<span style="font-family:'Redaction 50', serif; font-size:7.5px; padding:1px 5px; border:1px solid var(--fg); background:var(--fg); color:var(--bg); border-radius:2px; font-weight:400;">${b}</span>`
@@ -271,16 +319,16 @@ class IdentityController {
       }
 
       const linkedinLink = document.getElementById('verified-linkedin-link');
-      if (linkedinBtn) {
+      if (linkedinBtn && data.links && data.links.linkedin) {
         linkedinBtn.style.display = 'inline-flex';
         linkedinBtn.href = data.links.linkedin;
       }
-      if (linkedinLink && data.links) {
+      if (linkedinLink && data.links && data.links.linkedin) {
         linkedinLink.style.display = 'inline';
         linkedinLink.href = data.links.linkedin;
       }
       const modalLinkedinLink = document.getElementById('modal-linkedin-link');
-      if (modalLinkedinLink && data.links) {
+      if (modalLinkedinLink && data.links && data.links.linkedin) {
         modalLinkedinLink.style.display = 'flex';
         modalLinkedinLink.href = data.links.linkedin;
       }
@@ -309,15 +357,16 @@ class IdentityController {
 
       // Update Education Section if present
       const edItems = document.querySelectorAll('.compact-item');
-      if (edItems.length >= 3 && data.education) {
-        edItems[0].querySelector('.compact-title').textContent = data.education[0].institution;
-        edItems[0].querySelector('.compact-desc').textContent = data.education[0].desc;
-
-        edItems[1].querySelector('.compact-title').textContent = data.education[1].institution;
-        edItems[1].querySelector('.compact-desc').textContent = data.education[1].desc;
-
-        edItems[2].querySelector('.compact-title').textContent = data.education[2].institution;
-        edItems[2].querySelector('.compact-desc').textContent = data.education[2].desc;
+      if (edItems && edItems.length >= 3 && Array.isArray(data.education)) {
+        for (let i = 0; i < 3; i++) {
+          const item = edItems[i];
+          const edu = data.education[i];
+          if (!item || !edu) continue;
+          const titleNode = item.querySelector('.compact-title');
+          const descNode = item.querySelector('.compact-desc');
+          if (titleNode && edu.institution !== undefined) titleNode.textContent = edu.institution;
+          if (descNode && edu.desc !== undefined) descNode.textContent = edu.desc;
+        }
       }
 
     } else {
@@ -347,7 +396,7 @@ class IdentityController {
       if (handleEl) handleEl.textContent = "Alchemist4real's Page";
       if (heroHandleEl) heroHandleEl.textContent = `@Alchemist4real`;
       if (footerBrandEl) footerBrandEl.textContent = `Alchemist4real`;
-      if (footerCopyrightEl) footerCopyrightEl.textContent = `© 2025 @Alchemist4real | Co-architect Sir. Yaon (@ghaffarsyafiq-arch)`;
+      if (footerCopyrightEl) footerCopyrightEl.textContent = `© 2026 @Alchemist4real | Co-architect Sir. Yaon (@ghaffarsyafiq-arch)`;
       if (badgeEl) badgeEl.textContent = `Active -- Sem 3`;
       if (orgLabel) orgLabel.textContent = 'Alchemist4real';
       if (roleEl) roleEl.textContent = 'M.D. Candidate';
@@ -399,6 +448,16 @@ class IdentityController {
       if (cardModal && cardModal.classList.contains('active')) {
         window.openCardModal();
       }
+    }
+
+    if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+      window.dispatchEvent(new CustomEvent('identity:updated', {
+        detail: {
+          isVerified: this.isVerified,
+          isRecruiter: this.isRecruiter,
+          data: this.verifiedData
+        }
+      }));
     }
   }
 }

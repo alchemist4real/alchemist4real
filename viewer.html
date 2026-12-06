@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document Viewer — Alchemist4real</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.documentElement.classList.add('embed-mode');
+    }
+  </script>
   
   <!-- FAVICON & BRANDING ASSETS -->
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -167,6 +173,27 @@
       display: block;
     }
 
+    .viewer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .viewer-header img {
+      border: none;
+      border-radius: 0;
+      margin-bottom: 0;
+    }
+
+    html.embed-mode body {
+      padding: 28px 24px;
+    }
+
+    html.embed-mode .viewer-header {
+      display: none;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -193,7 +220,7 @@
 </head>
 <body>
   <div class="container">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+    <div class="viewer-header">
       <a href="index.html" class="back-btn" style="margin-bottom: 0;"><- Back to Lab</a>
       <a href="index.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--fg);">
         <img src="assets/logo-icon.png" alt="Alchemist4real logo mark" style="height: 28px; width: 28px;">
@@ -204,29 +231,203 @@
   </div>
 
   <script>
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (/^(https?:|mailto:|\/|\.\/|#|[a-zA-Z0-9_-]+\/|[a-zA-Z0-9._-]+$)/i.test(trimmed)) {
+        return escapeHtml(trimmed);
+      }
+      return '#';
+    }
+
+    function parseInlineMarkdown(text) {
+      const codeSpans = [];
+      let out = escapeHtml(text).replace(/`([^`]+)`/g, (_, code) => {
+        const idx = codeSpans.length;
+        codeSpans.push('<code>' + code + '</code>');
+        return '\x00CODE' + idx + '\x00';
+      });
+
+      out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
+        return `<img src="${sanitizeUrl(src)}" alt="${alt}">`;
+      });
+      out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+        return `<a href="${sanitizeUrl(href)}">${label}</a>`;
+      });
+      out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      out = out.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+      out = out.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+      out = out.replace(/(^|[^\w*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
+      out = out.replace(/(^|[^\w_])_([^_]+)_(?!_)/g, '$1<em>$2</em>');
+
+      return out.replace(/\x00CODE(\d+)\x00/g, (_, i) => codeSpans[Number(i)]);
+    }
+
+    function fallbackMarkdownParse(md) {
+      const lines = String(md || '').replace(/\r\n?/g, '\n').split('\n');
+      const html = [];
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+
+        if (/^\s*$/.test(line)) {
+          i++;
+          continue;
+        }
+
+        // Fenced code block
+        const fenceMatch = line.match(/^```(.*)$/);
+        if (fenceMatch) {
+          const codeLines = [];
+          i++;
+          while (i < lines.length && !/^```\s*$/.test(lines[i])) {
+            codeLines.push(escapeHtml(lines[i]));
+            i++;
+          }
+          i++;
+          html.push(`<pre><code>${codeLines.join('\n')}</code></pre>`);
+          continue;
+        }
+
+        // Heading
+        const headingMatch = line.match(/^(#{1,6})\s+(.*)$/);
+        if (headingMatch) {
+          const level = headingMatch[1].length;
+          html.push(`<h${level}>${parseInlineMarkdown(headingMatch[2].trim())}</h${level}>`);
+          i++;
+          continue;
+        }
+
+        // Horizontal rule
+        if (/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(line)) {
+          html.push('<hr>');
+          i++;
+          continue;
+        }
+
+        // Blockquote
+        if (/^\s*>\s?/.test(line)) {
+          const quoteLines = [];
+          while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+            quoteLines.push(lines[i].replace(/^\s*>\s?/, ''));
+            i++;
+          }
+          html.push(`<blockquote><p>${parseInlineMarkdown(quoteLines.join(' '))}</p></blockquote>`);
+          continue;
+        }
+
+        // Table
+        if (
+          line.includes('|') &&
+          i + 1 < lines.length &&
+          /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])
+        ) {
+          const splitRow = (row) => row.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|').map(c => c.trim());
+          const headers = splitRow(line);
+          i += 2;
+          const rows = [];
+          while (i < lines.length && lines[i].includes('|') && !/^\s*$/.test(lines[i])) {
+            rows.push(splitRow(lines[i]));
+            i++;
+          }
+          const thead = '<thead><tr>' + headers.map(h => `<th>${parseInlineMarkdown(h)}</th>`).join('') + '</tr></thead>';
+          const tbody = rows.length
+            ? '<tbody>' + rows.map(r => '<tr>' + r.map(c => `<td>${parseInlineMarkdown(c)}</td>`).join('') + '</tr>').join('') + '</tbody>'
+            : '';
+          html.push(`<table>${thead}${tbody}</table>`);
+          continue;
+        }
+
+        // Unordered list
+        if (/^\s*[-*+]\s+/.test(line)) {
+          const items = [];
+          while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+            items.push(`<li>${parseInlineMarkdown(lines[i].replace(/^\s*[-*+]\s+/, ''))}</li>`);
+            i++;
+          }
+          html.push(`<ul>${items.join('')}</ul>`);
+          continue;
+        }
+
+        // Ordered list
+        if (/^\s*\d+\.\s+/.test(line)) {
+          const items = [];
+          while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+            items.push(`<li>${parseInlineMarkdown(lines[i].replace(/^\s*\d+\.\s+/, ''))}</li>`);
+            i++;
+          }
+          html.push(`<ol>${items.join('')}</ol>`);
+          continue;
+        }
+
+        // Paragraph
+        const paraLines = [];
+        while (
+          i < lines.length &&
+          !/^\s*$/.test(lines[i]) &&
+          !/^(#{1,6})\s+/.test(lines[i]) &&
+          !/^```/.test(lines[i]) &&
+          !/^\s*>\s?/.test(lines[i]) &&
+          !/^\s*[-*+]\s+/.test(lines[i]) &&
+          !/^\s*\d+\.\s+/.test(lines[i])
+        ) {
+          paraLines.push(lines[i].trim());
+          i++;
+        }
+        html.push(`<p>${parseInlineMarkdown(paraLines.join(' '))}</p>`);
+      }
+
+      return html.join('\n');
+    }
+
+    function renderMarkdown(text) {
+      if (typeof window.marked !== 'undefined' && typeof window.marked.parse === 'function') {
+        return window.marked.parse(text);
+      }
+      return fallbackMarkdownParse(text);
+    }
+
+    function showError(container, message) {
+      container.classList.remove('loading');
+      const errBox = document.createElement('div');
+      errBox.className = 'error';
+      errBox.textContent = message;
+      container.replaceChildren(errBox);
+    }
+
     const params = new URLSearchParams(window.location.search);
     const file = params.get('file');
     const contentDiv = document.getElementById('content');
 
     if (!file) {
-      contentDiv.innerHTML = '<div class="error">Error: No file specified.</div>';
+      showError(contentDiv, 'Error: No file specified.');
     } else {
-      // Validate file path to prevent arbitrary fetching (basic security)
-      if (!file.startsWith('research/')) {
-        contentDiv.innerHTML = '<div class="error">Error: Invalid file path.</div>';
+      // Validate file path to prevent arbitrary fetching and path traversal
+      if (!file.startsWith('research/') || file.includes('..') || file.includes('\\')) {
+        showError(contentDiv, 'Error: Invalid file path.');
       } else {
         fetch(file)
           .then(response => {
-            if (!response.ok) throw new Error("Document not found or unavailable.");
+            if (!response.ok) throw new Error('Document not found or unavailable.');
             return response.text();
           })
           .then(text => {
-            contentDiv.innerHTML = marked.parse(text);
+            contentDiv.classList.remove('loading');
+            contentDiv.innerHTML = renderMarkdown(text);
             const fileName = file.split('/').pop();
-            document.title = fileName + " — Alchemist4real";
+            document.title = fileName + ' — Alchemist4real';
           })
           .catch(err => {
-            contentDiv.innerHTML = `<div class="error">Error loading document: ${err.message}</div>`;
+            showError(contentDiv, `Error loading document: ${err.message}`);
           });
       }
     }
