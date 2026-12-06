@@ -486,7 +486,158 @@
       "date": "Pendaftaran Gelombang II 30 Jun – 9 Jul 2026"
     }
   ],
-  "certificates": [],
+  "certificates": [
+    {
+      "id": "C01",
+      "title": "PUBLIC POSTER BRONZE MEDALIST — AMSW 2026",
+      "issuer": "FORISMA BEM KM FK Universitas Airlangga (UNAIR)",
+      "date": "Oct 30 – Nov 1, 2026",
+      "category": "Award",
+      "orientation": "landscape",
+      "description": "Bronze Medalist in Public Poster Competition at Airlangga Medical Scientific Week 2026.",
+      "image": "assets/certificates/amsw-2026-bronze-medalist-public-poster.jpg"
+    },
+    {
+      "id": "C02",
+      "title": "GOOGLE STUDENT AMBASSADOR — CLASS OF 2025",
+      "issuer": "Google",
+      "date": "2025",
+      "category": "Leadership",
+      "orientation": "landscape",
+      "description": "Certificate of Graduation recognizing selection among 12,000 students nationwide to champion Google AI adoption on campus.",
+      "image": "assets/certificates/google-student-ambassador-2025.jpg"
+    },
+    {
+      "id": "C03",
+      "title": "PROJECT OFFICER — WORLD MENTAL HEALTH DAY: SPACE 2026",
+      "issuer": "CIMSA UNSOED (SCOPH)",
+      "date": "Nov 15, 2026",
+      "category": "Leadership",
+      "orientation": "portrait",
+      "description": "Project Officer on Main-Activity World Mental Health Day 2026: SPACE (No. 26PH0558).",
+      "image": "assets/certificates/cimsa-unsoed-space-2026-project-officer.jpg"
+    },
+    {
+      "id": "C04",
+      "title": "PESERTA LOMBA ESAI ILMIAH — EPIDEMIC 2026",
+      "issuer": "Episentrum FKM Universitas Indonesia (UI)",
+      "date": "2026",
+      "category": "Research Competition",
+      "orientation": "landscape",
+      "description": "Team participant in EPIDEMIC 2026 scientific essay competition with NephroPath CKD UACR screening ecosystem (No. SERT-454/UN2.F10.D1.2.1.2.6/PDP.00.04.00/2026).",
+      "image": "assets/certificates/epidemic-2026-fkm-ui-essay.jpg"
+    },
+    {
+      "id": "C05",
+      "title": "PESERTA LOMBA ESAI NASIONAL — RDK UGM 1447 H",
+      "issuer": "Jama'ah Shalahuddin Universitas Gadjah Mada (UGM)",
+      "date": "Mar 1, 2026",
+      "category": "Research Competition",
+      "orientation": "landscape",
+      "description": "National essay participant at Ramadhan Di Kampus UGM 1447 H with PRISMA blockchain antibiotic stewardship (No. 949/SE.III/RDK.1447H/III/2026).",
+      "image": "assets/certificates/rdk-ugm-1447h-essay.jpg"
+    },
+    {
+      "id": "C06",
+      "title": "PESERTA LOMBA ESSAY ILMIAH — FASCIA 2026",
+      "issuer": "MEDISCO BEM FK Universitas Hang Tuah (UHT)",
+      "date": "Feb 2026",
+      "category": "Research Competition",
+      "orientation": "landscape",
+      "description": "Scientific essay participant at FASCIA NEUROGLIA 2026 with WJ-MSC exosome hydrogel for endometriosis (No. 069/C.7-521/FASCIA/MEDISCO/BEM-FK-UHT/II/2026).",
+      "image": "assets/certificates/fascia-2026-fk-uht-essay.jpg"
+    },
+    {
+      "id": "C07",
+      "title": "EVENT STAFF — GAP EXCHANGE: BREATHE 2026",
+      "issuer": "CIMSA UNSOED (SCORE × SCOPH)",
+      "date": "Jul 1 – 30, 2026",
+      "category": "Organization",
+      "orientation": "portrait",
+      "description": "Event Staff on CIMSA UNSOED GAP Exchange: BREATHE 2026 (No. 26CS0453).",
+      "image": "assets/certificates/cimsa-unsoed-breathe-2026-staff.jpg"
+    },
+    {
+      "id": "C08",
+      "title": "EQUIPMENT & SAFETY STAFF — SNOOZE 2026",
+      "issuer": "CIMSA UNSOED (SCOPH)",
+      "date": "2026",
+      "category": "Organization",
+      "orientation": "portrait",
+      "description": "Staff of Equipment and Safety Division on World Health Day 2026: SNOOZE (No. 26PH0336).",
+      "image": "assets/certificates/cimsa-unsoed-snooze-2026-staff.jpg"
+    },
+    {
+      "id": "C09",
+      "title": "ANGGOTA DIVISI ACARA — THE 10TH SUPREMA FK UNSOED",
+      "issuer": "FK Universitas Jenderal Soedirman (UNSOED)",
+      "date": "Sep 18, 2026",
+      "category": "Organization",
+      "orientation": "landscape",
+      "description": "Event Division Member at The 10th SUPREMA in conjunction with Dies Natalis FK UNSOED 2026.",
+      "image": "assets/certificates/suprema-10th-fk-unsoed-2026-acara.jpg"
+    },
+    {
+      "id": "C10",
+      "title": "EVENT DIVISION STAFF — CIMSA MAPLE 2025",
+      "issuer": "CIMSA UNSOED (SCOPH)",
+      "date": "2025",
+      "category": "Organization",
+      "orientation": "portrait",
+      "description": "Staff of Event Division on MAPLE 2025: Mental Awareness for Peace, Love, and Empowerment (No. 26PH0234).",
+      "image": "assets/certificates/cimsa-unsoed-maple-2025-staff.jpg"
+    },
+    {
+      "id": "C11",
+      "title": "PARTICIPANT — EXCHANGE FAIR: NEXUS 2026",
+      "issuer": "CIMSA UNSOED (SCORE)",
+      "date": "Apr 4, 2026",
+      "category": "Academic",
+      "orientation": "portrait",
+      "description": "Participant at Research Exchange Fair: NEXUS 2026 (No. 26RE0158).",
+      "image": "assets/certificates/cimsa-unsoed-nexus-2026-participant.jpg"
+    },
+    {
+      "id": "C12",
+      "title": "PESERTA FK SIAP PKM — MERC FK UNSOED",
+      "issuer": "MERC FK Universitas Jenderal Soedirman (UNSOED)",
+      "date": "Nov 8, 2025",
+      "category": "Academic",
+      "orientation": "landscape",
+      "description": "Participant at FK SIAP PKM: Dare to Research, Engage, Act, and Make Impact.",
+      "image": "assets/certificates/merc-fk-unsoed-siap-pkm-2025.jpg"
+    },
+    {
+      "id": "C13",
+      "title": "PESERTA YOUTH LEADERSHIP CAMP (YLC) 2025",
+      "issuer": "HMJ KBMK FK Universitas Jenderal Soedirman",
+      "date": "2025/2026",
+      "category": "Leadership",
+      "orientation": "landscape",
+      "description": "Participant in Youth Leadership Camp 2025, Jurusan Pendidikan Dokter FK UNSOED.",
+      "image": "assets/certificates/ylc-2025-fk-unsoed.jpg"
+    },
+    {
+      "id": "C14",
+      "title": "KELULUSAN PKKM UNSOED 2026",
+      "issuer": "Universitas Jenderal Soedirman (UNSOED)",
+      "date": "Aug 12–13, 2026",
+      "category": "Campus",
+      "orientation": "landscape",
+      "description": "Certificate of completion for Program Pengembangan Karakter dan Kepribadian Mahasiswa (NIM G1A025174).",
+      "image": "assets/certificates/pkkm-unsoed-2026.jpg"
+    },
+    {
+      "id": "C15",
+      "title": "PESERTA SOEDIRMAN STUDENT SUMMIT 2025",
+      "issuer": "BEM Universitas Jenderal Soedirman",
+      "date": "Aug 11–12, 2025",
+      "category": "Campus",
+      "orientation": "landscape",
+      "description": "Participant at Soedirman Student Summit 2025: Prana Arthawiyasa (No. 013/S/S3/PSDM/BEM/X/2025).",
+      "image": "assets/certificates/soedirman-student-summit-2025.jpg"
+    }
+  ],
   "repos": [
     {
       "id": "GH-MIN",

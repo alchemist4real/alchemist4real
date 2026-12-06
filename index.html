@@ -891,6 +891,61 @@
       background: #FAF8F2;
     }
 
+    .frame-photo-inner.is-cert-wrap {
+      background: #FAF8F2;
+      min-height: 0;
+    }
+
+    .frame-photo-inner img.is-cert {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 3px;
+      background: #FAF8F2;
+    }
+
+    .cert-plate-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 2px 0;
+      border-top: 1px solid rgba(20, 20, 20, 0.12);
+      margin-top: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8.5px;
+      line-height: 1.25;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .cert-plate-caption strong {
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .cert-plate-caption span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .lightbox-cert-meta {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: #FAF8F2;
+      border: 1px solid rgba(20, 20, 20, 0.18);
+      text-align: left;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
     .frame-photo-inner img.invert-on-light {
       filter: invert(1);
     }
@@ -1036,15 +1091,103 @@
     .pos-9  { grid-column: 4 / span 3;  grid-row: 11 / span 4; }
     .pos-10 { grid-column: 7 / span 2;  grid-row: 11 / span 3; }
 
-    /* Eclectic 8-frame Salon Gallery Mosaic (ABOUT Wall) */
-    .salon8-1 { grid-column: 5 / span 3;  grid-row: 1 / span 7; }
-    .salon8-2 { grid-column: 2 / span 3;  grid-row: 2 / span 5; }
-    .salon8-3 { grid-column: 8 / span 4;  grid-row: 1 / span 5; }
-    .salon8-4 { grid-column: 1 / span 4;  grid-row: 7 / span 5; }
-    .salon8-5 { grid-column: 8 / span 2;  grid-row: 6 / span 4; }
-    .salon8-6 { grid-column: 10 / span 3; grid-row: 6 / span 4; }
-    .salon8-7 { grid-column: 5 / span 3;  grid-row: 8 / span 4; }
-    .salon8-8 { grid-column: 8 / span 3;  grid-row: 10 / span 4; }
+    /* Eclectic Collector Frame Silhouettes */
+    .wood-frame.shape-arch {
+      border-radius: 999px 999px 10px 10px;
+      overflow: hidden;
+    }
+    .wood-frame.shape-arch .frame-mat {
+      border-radius: 999px 999px 4px 4px;
+      padding: 20px 12px 12px;
+    }
+    .wood-frame.shape-arch .frame-photo-inner {
+      border-radius: 999px 999px 2px 2px;
+    }
+
+    .wood-frame.shape-round {
+      border-radius: 50%;
+      aspect-ratio: 1 / 1;
+      align-self: center;
+      justify-self: center;
+      width: 100%;
+      max-width: 196px;
+      overflow: hidden;
+    }
+    .wood-frame.shape-round .frame-mat {
+      border-radius: 50%;
+      padding: 14px;
+      text-align: center;
+    }
+    .wood-frame.shape-round .frame-social-inner {
+      align-items: center;
+      padding: 2px;
+    }
+    .wood-frame.shape-round .frame-social-foot {
+      width: 100%;
+      justify-content: center;
+      border-top: none;
+      padding-top: 2px;
+    }
+    .wood-frame.shape-round .frame-social-arrow {
+      display: none;
+    }
+
+    .wood-frame.shape-pill {
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .wood-frame.shape-pill .frame-mat {
+      border-radius: 999px;
+      padding: 18px 12px;
+    }
+
+    .wood-frame.shape-soft {
+      border-radius: 26px;
+      overflow: hidden;
+    }
+    .wood-frame.shape-soft .frame-mat {
+      border-radius: 14px;
+    }
+
+    .wood-frame.shape-chamfer {
+      clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+    }
+    .wood-frame.shape-chamfer .frame-mat {
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+    }
+
+    /* Keep certificate document window intact & legible inside shaped wood/matte */
+    .wood-frame .frame-photo-inner.is-cert-wrap {
+      border-radius: 2px;
+    }
+
+    /* Eclectic 9-frame Salon Gallery Mosaic (ABOUT Wall) */
+    .salon9-1 { grid-column: 5 / span 3;  grid-row: 1 / span 7; }
+    .salon9-2 { grid-column: 2 / span 3;  grid-row: 2 / span 5; }
+    .salon9-3 { grid-column: 8 / span 4;  grid-row: 1 / span 5; }
+    .salon9-4 { grid-column: 1 / span 4;  grid-row: 7 / span 5; }
+    .salon9-5 { grid-column: 8 / span 2;  grid-row: 6 / span 4; }
+    .salon9-6 { grid-column: 10 / span 3; grid-row: 6 / span 4; }
+    .salon9-7 { grid-column: 5 / span 3;  grid-row: 8 / span 4; }
+    .salon9-8 { grid-column: 3 / span 3;  grid-row: 12 / span 4; }
+    .salon9-9 { grid-column: 8 / span 3;  grid-row: 10 / span 4; }
+
+    /* Eclectic 15-frame Salon Gallery Mosaic (CERTIFICATE Wall: 10 Landscape + 5 Portrait) */
+    .cert15-1  { grid-column: 4 / span 5;  grid-row: 1 / span 6; }
+    .cert15-2  { grid-column: 1 / span 3;  grid-row: 2 / span 4; }
+    .cert15-3  { grid-column: 9 / span 3;  grid-row: 1 / span 7; }
+    .cert15-4  { grid-column: 1 / span 4;  grid-row: 6 / span 5; }
+    .cert15-5  { grid-column: 5 / span 4;  grid-row: 7 / span 5; }
+    .cert15-6  { grid-column: 9 / span 4;  grid-row: 8 / span 5; }
+    .cert15-7  { grid-column: 1 / span 3;  grid-row: 11 / span 7; }
+    .cert15-8  { grid-column: 4 / span 3;  grid-row: 12 / span 7; }
+    .cert15-9  { grid-column: 7 / span 4;  grid-row: 13 / span 5; }
+    .cert15-10 { grid-column: 10 / span 3; grid-row: 18 / span 7; }
+    .cert15-11 { grid-column: 1 / span 3;  grid-row: 18 / span 7; }
+    .cert15-12 { grid-column: 4 / span 3;  grid-row: 19 / span 4; }
+    .cert15-13 { grid-column: 7 / span 3;  grid-row: 18 / span 4; }
+    .cert15-14 { grid-column: 4 / span 3;  grid-row: 23 / span 4; }
+    .cert15-15 { grid-column: 7 / span 3;  grid-row: 22 / span 4; }
 
     /* =====================================================
        OPENED BOOK READER
@@ -1373,42 +1516,71 @@
 
     .connect-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 18px;
     }
 
     .connect-tile {
+      aspect-ratio: 1 / 1;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 14px;
       border: 1px solid rgba(20, 20, 20, 0.16);
       background: #FFFFFF;
       text-decoration: none;
       color: var(--ink);
-      transition: border-color 0.2s, transform 0.2s;
+      touch-action: manipulation;
+      transition: border-color 0.2s, transform 0.2s, color 0.2s;
     }
 
-    .connect-tile:hover {
-      border-color: var(--blue);
-      transform: translateY(-2px);
+    .connect-tile svg {
+      width: 28px;
+      height: 28px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .connect-tile svg.is-filled {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    @media (hover: hover) {
+      .connect-tile:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+        transform: translateY(-2px);
+      }
     }
 
     .connect-tile-kicker {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--blue);
+      line-height: 1.1;
     }
 
     .connect-tile-val {
-      font-size: 13px;
+      font-size: 10.5px;
       font-weight: 600;
-      word-break: break-word;
+      color: var(--ink-muted);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .wh-field-label {
@@ -1480,11 +1652,33 @@
         min-height: 205px;
       }
 
-      .salon-wall-grid .salon8-1 {
+      .salon-wall-grid .salon9-1,
+      .salon-wall-grid .cert15-1 {
         grid-column: 1 / -1 !important;
-        width: min(100%, 270px);
+        width: min(100%, 340px);
         justify-self: center;
+      }
+
+      .salon-wall-grid .salon9-1 {
+        max-width: 270px;
         min-height: 280px;
+      }
+
+      .salon-wall-grid .wood-frame.shape-round {
+        aspect-ratio: 1 / 1;
+        max-width: 176px;
+        min-height: 0;
+        justify-self: center;
+      }
+
+      .salon-wall-grid .wood-frame.cert-landscape {
+        aspect-ratio: 1.4 / 1;
+        min-height: 0;
+      }
+
+      .salon-wall-grid .wood-frame.cert-portrait {
+        aspect-ratio: 0.72 / 1;
+        min-height: 0;
       }
 
       .room-footer {
@@ -1525,7 +1719,9 @@
       .cover-title.is-long { font-size: 24px; }
       .cover-title.is-xl { font-size: 20px; }
       .reader-stage { padding: 72px 12px 44px; overscroll-behavior: contain; }
-      .connect-grid { grid-template-columns: 1fr; }
+      .connect-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .connect-tile { padding: 8px 6px; gap: 4px; }
+      .connect-tile svg { width: 24px; height: 24px; }
     }
   </style>
 </head>
@@ -1561,7 +1757,7 @@
         <button type="button" class="footer-link" id="footerConnectBtn">Connect &amp; QR</button>
         <a class="footer-link" href="https://sociabuzz.com/alchemist4real/donate" target="_blank" rel="noopener noreferrer">Support</a>
       </div>
-      <span class="footer-muted">+62 857-7812-0332</span>
+      <span class="footer-muted">+62 813-7240-6462</span>
     </div>
     <div class="footer-col right">
       <span class="footer-strong" id="footerRoomStat">—</span>
@@ -1706,24 +1902,34 @@
       <p class="wh-modal-sub" id="connectModalSub">Direct channels &amp; scannable QR codes to collaborate or hire directly.</p>
       <div class="connect-grid">
         <a href="https://github.com/alchemist4real" target="_blank" rel="noopener noreferrer" class="connect-tile">
+          <svg class="is-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.57 7.18 9.96.52.1.72-.23.72-.5v-1.76c-2.92.63-3.54-1.41-3.54-1.41-.48-1.22-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.05.07 1.61 1.08 1.61 1.08.94 1.61 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.4-2.33-.27-4.78-1.17-4.78-5.18 0-1.15.41-2.08 1.08-2.82-.11-.27-.47-1.33.1-2.77 0 0 .88-.28 2.89 1.08a10.03 10.03 0 0 1 5.26 0c2.01-1.36 2.89-1.08 2.89-1.08.57 1.44.21 2.5.1 2.77.67.74 1.08 1.67 1.08 2.82 0 4.02-2.46 4.91-4.8 5.17.38.32.72.97.72 1.95v2.89c0 .28.19.6.72.5A10.51 10.51 0 0 0 22.5 12c0-5.8-4.7-10.5-10.5-10.5z"/></svg>
           <span class="connect-tile-kicker">GitHub</span>
           <span class="connect-tile-val">@alchemist4real</span>
         </a>
-        <a href="https://wa.me/6285778120332" target="_blank" rel="noopener noreferrer" class="connect-tile">
+        <a href="https://wa.me/6281372406462" target="_blank" rel="noopener noreferrer" class="connect-tile">
+          <svg class="is-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.52 14.07c-.24.67-1.37 1.28-1.88 1.36-.49.07-1.11.1-1.79-.11-.42-.13-.95-.31-1.63-.6-2.86-1.23-4.73-4.12-4.87-4.31-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.8 1.97.87 2.11.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.09 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.69-.17 1.36z"/></svg>
           <span class="connect-tile-kicker">WhatsApp</span>
-          <span class="connect-tile-val">+62 857-7812</span>
+          <span class="connect-tile-val">+62 813…</span>
         </a>
         <a href="https://instagram.com/alchemist4real" target="_blank" rel="noopener noreferrer" class="connect-tile">
-          <span class="connect-tile-kicker">Instagram</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <span class="connect-tile-kicker">IG Lab</span>
           <span class="connect-tile-val">@alchemist4real</span>
         </a>
-        <a href="https://www.linkedin.com/in/alchemist4real/" id="connectLinkedinTile" target="_blank" rel="noopener noreferrer" class="connect-tile">
-          <span class="connect-tile-kicker">LinkedIn</span>
-          <span class="connect-tile-val">Ahmad Muqorrobin</span>
+        <a href="https://instagram.com/muqorrobn" target="_blank" rel="noopener noreferrer" class="connect-tile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <span class="connect-tile-kicker">IG Personal</span>
+          <span class="connect-tile-val">@muqorrobn</span>
         </a>
-        <a href="https://sociabuzz.com/alchemist4real/donate" target="_blank" rel="noopener noreferrer" class="connect-tile" style="grid-column: span 2;">
+        <a href="https://www.linkedin.com/in/alchemist4real/" id="connectLinkedinTile" target="_blank" rel="noopener noreferrer" class="connect-tile">
+          <svg class="is-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.5 18.2H5.8V9.7h2.7v8.5zM7.15 8.55a1.57 1.57 0 1 1 0-3.14 1.57 1.57 0 0 1 0 3.14zM18.3 18.2h-2.7v-4.2c0-1-.02-2.29-1.4-2.29-1.4 0-1.61 1.09-1.61 2.22v4.27H9.9V9.7h2.59v1.16h.04c.36-.68 1.24-1.4 2.55-1.4 2.73 0 3.22 1.8 3.22 4.13v4.61z"/></svg>
+          <span class="connect-tile-kicker">LinkedIn</span>
+          <span class="connect-tile-val">Ahmad M.</span>
+        </a>
+        <a href="https://sociabuzz.com/alchemist4real/donate" target="_blank" rel="noopener noreferrer" class="connect-tile">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.35-7-10a4.25 4.25 0 0 1 7-3.2A4.25 4.25 0 0 1 19 10.5c0 5.65-7 10-7 10z"/></svg>
           <span class="connect-tile-kicker">Support</span>
-          <span class="connect-tile-val">SociaBuzz · @alchemist4real</span>
+          <span class="connect-tile-val">SociaBuzz</span>
         </a>
       </div>
       <span class="wh-field-label">Quick QR Codes</span>
@@ -1731,7 +1937,8 @@
         <button type="button" class="pill-btn compact" data-qr="public_card">Warehouse QR</button>
         <button type="button" class="pill-btn compact" data-qr="github">GitHub QR</button>
         <button type="button" class="pill-btn compact" data-qr="whatsapp">WhatsApp QR</button>
-        <button type="button" class="pill-btn compact" data-qr="instagram">Instagram QR</button>
+        <button type="button" class="pill-btn compact" data-qr="instagram">IG Lab QR</button>
+        <button type="button" class="pill-btn compact" data-qr="instagram_personal">IG Personal QR</button>
         <button type="button" class="pill-btn compact" data-qr="linkedin" id="connectQrLinkedinBtn">LinkedIn QR</button>
       </div>
     </div>
@@ -1962,8 +2169,9 @@
         connectQrLinkedinBtn.style.display = "inline-flex";
 
         const totalResearch = (catalogData.research || []).length;
+        const totalCerts = (catalogData.certificates || []).length;
         footerRoomStat.textContent = totalBuilds > 0
-          ? (totalBuilds + " BUILDS" + (totalResearch > 0 ? (" · " + totalResearch + " RESEARCH") : ""))
+          ? (totalBuilds + " BUILDS" + (totalResearch > 0 ? (" · " + totalResearch + " RESEARCH") : "") + (totalCerts > 0 ? (" · " + totalCerts + " CERTS") : ""))
           : "0 BUILDS";
 
         if (appMode === "wall" && currentWallKey) {
@@ -2013,10 +2221,13 @@
           return { title: "GITHUB QR", sub: "Scan to visit github.com/alchemist4real", url: "https://github.com/alchemist4real", fallback: "assets/qr/github.png", filename: "alchemist4real_github_qr.png" };
         }
         if (id === "whatsapp") {
-          return { title: "WHATSAPP QR", sub: "Scan to chat directly via WhatsApp", url: "https://wa.me/6285778120332", fallback: "assets/qr/whatsapp.png", filename: "alchemist4real_whatsapp_qr.png" };
+          return { title: "WHATSAPP QR", sub: "Scan to chat (+62 813-7240-6462)", url: "https://wa.me/6281372406462", fallback: "assets/qr/whatsapp.png", filename: "alchemist4real_whatsapp_qr.png" };
         }
         if (id === "instagram") {
-          return { title: "INSTAGRAM QR", sub: "Scan to visit instagram.com/alchemist4real", url: "https://instagram.com/alchemist4real", fallback: "assets/qr/instagram.png", filename: "alchemist4real_instagram_qr.png" };
+          return { title: "INSTAGRAM LAB QR", sub: "Scan to visit instagram.com/alchemist4real", url: "https://instagram.com/alchemist4real", fallback: "assets/qr/instagram.png", filename: "alchemist4real_instagram_qr.png" };
+        }
+        if (id === "instagram_personal") {
+          return { title: "INSTAGRAM PERSONAL QR", sub: "Scan to visit instagram.com/muqorrobn", url: "https://instagram.com/muqorrobn", fallback: "assets/qr/instagram.png", filename: "muqorrobn_instagram_qr.png" };
         }
         if (id === "linkedin") {
           return { title: "LINKEDIN QR", sub: "Scan to visit LinkedIn profile", url: "https://www.linkedin.com/in/alchemist4real/", fallback: "assets/qr/linkedin.png", filename: "alchemist4real_linkedin_qr.png" };
@@ -2071,7 +2282,7 @@
       const SOCIAL_SVGS = {
         instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>',
         github: '<svg class="is-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.57 7.18 9.96.52.1.72-.23.72-.5v-1.76c-2.92.63-3.54-1.41-3.54-1.41-.48-1.22-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.05.07 1.61 1.08 1.61 1.08.94 1.61 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.4-2.33-.27-4.78-1.17-4.78-5.18 0-1.15.41-2.08 1.08-2.82-.11-.27-.47-1.33.1-2.77 0 0 .88-.28 2.89 1.08a10.03 10.03 0 0 1 5.26 0c2.01-1.36 2.89-1.08 2.89-1.08.57 1.44.21 2.5.1 2.77.67.74 1.08 1.67 1.08 2.82 0 4.02-2.46 4.91-4.8 5.17.38.32.72.97.72 1.95v2.89c0 .28.19.6.72.5A10.51 10.51 0 0 0 22.5 12c0-5.8-4.7-10.5-10.5-10.5z"/></svg>',
-        whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.56 7.46L3.5 20.5l1.48-4.32A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9.4 8.7c.2-.45.42-.46.62-.47h.53c.18 0 .44.08.66.58.24.53.8 1.85.87 1.98.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.28.35-.4.47-.14.13-.28.27-.12.54.16.27.71 1.17 1.52 1.89 1.04.93 1.92 1.22 2.2 1.35.27.13.43.11.59-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.6-.13.25.09 1.56.74 1.83.87.27.13.45.2.52.31.07.11.07.65-.16 1.28-.23.63-1.34 1.2-1.85 1.26-.48.06-1.08.09-1.74-.12-.41-.13-.93-.31-1.6-.6-2.82-1.22-4.65-4.08-4.79-4.27-.14-.19-1.14-1.52-1.14-2.9 0-1.38.72-2.06.98-2.34z"/></svg>',
+        whatsapp: '<svg class="is-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.52 14.07c-.24.67-1.37 1.28-1.88 1.36-.49.07-1.11.1-1.79-.11-.42-.13-.95-.31-1.63-.6-2.86-1.23-4.73-4.12-4.87-4.31-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.8 1.97.87 2.11.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.09 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.69-.17 1.36z"/></svg>',
         linkedin: '<svg class="is-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.5 18.2H5.8V9.7h2.7v8.5zM7.15 8.55a1.57 1.57 0 1 1 0-3.14 1.57 1.57 0 0 1 0 3.14zM18.3 18.2h-2.7v-4.2c0-1-.02-2.29-1.4-2.29-1.4 0-1.61 1.09-1.61 2.22v4.27H9.9V9.7h2.59v1.16h.04c.36-.68 1.24-1.4 2.55-1.4 2.73 0 3.22 1.8 3.22 4.13v4.61z"/></svg>'
       };
 
@@ -2115,8 +2326,8 @@
           },
           {
             index: "05",
-            title: "INSTAGRAM",
-            kicker: "INSTAGRAM",
+            title: "IG LAB",
+            kicker: "INSTAGRAM LAB",
             kind: "social",
             socialKey: "instagram",
             handle: "@alchemist4real",
@@ -2124,6 +2335,15 @@
           },
           {
             index: "06",
+            title: "IG PERSONAL",
+            kicker: "INSTAGRAM PERSONAL",
+            kind: "social",
+            socialKey: "instagram",
+            handle: "@muqorrobn",
+            directUrl: "https://instagram.com/muqorrobn"
+          },
+          {
+            index: "07",
             title: "GITHUB",
             kicker: "GITHUB",
             kind: "social",
@@ -2132,16 +2352,16 @@
             directUrl: "https://github.com/alchemist4real"
           },
           {
-            index: "07",
+            index: "08",
             title: "WHATSAPP",
             kicker: "WHATSAPP",
             kind: "social",
             socialKey: "whatsapp",
-            handle: "+62 857-7812",
-            directUrl: "https://wa.me/6285778120332"
+            handle: "+62 813-7240-6462",
+            directUrl: "https://wa.me/6281372406462"
           },
           {
-            index: "08",
+            index: "09",
             title: "LINKEDIN",
             kicker: "LINKEDIN",
             kind: "social",
@@ -2158,15 +2378,16 @@
         if (certs.length > 0) {
           return certs.map(function (c, i) {
             return {
-              index: String(i + 1).padStart(2, "0"),
+              index: c.id || String(i + 1).padStart(2, "0"),
               title: c.title || ("CERTIFICATE " + (i + 1)),
               kicker: [c.issuer, c.date].filter(Boolean).join(" · ") || "CREDENTIAL",
-              kind: c.image ? "photo" : "text",
+              kind: c.image ? "cert" : "text",
               imgSrc: c.image || "",
-              contain: true,
-              badge: c.issuer || "CERTIFIED",
+              orientation: c.orientation || "landscape",
+              issuer: c.issuer || "",
+              date: c.date || "",
               copy: c.description || c.category || "Verified credential record.",
-              fullCopy: (c.title || "") + "\n" + ([c.issuer, c.date].filter(Boolean).join(" · ")) + "\n\n" + (c.description || ""),
+              fullCopy: (c.title || "") + "\n" + ([c.issuer, c.date, c.category].filter(Boolean).join(" · ")) + "\n\n" + (c.description || ""),
               caption: c.title || "Certificate",
               actionLabel: c.verify_url ? "Verify Credential" : "",
               actionUrl: c.verify_url || ""
@@ -2195,6 +2416,36 @@
         ];
       }
 
+      const ABOUT_SHAPES = [
+        "shape-arch",
+        "shape-chamfer",
+        "",
+        "shape-soft",
+        "shape-round",
+        "shape-round",
+        "shape-chamfer",
+        "shape-round",
+        "shape-pill"
+      ];
+
+      const CERT_SHAPES = [
+        "shape-chamfer",
+        "shape-soft",
+        "shape-arch",
+        "shape-chamfer",
+        "",
+        "shape-soft",
+        "shape-arch",
+        "shape-pill",
+        "shape-chamfer",
+        "shape-arch",
+        "",
+        "shape-soft",
+        "shape-chamfer",
+        "shape-soft",
+        ""
+      ];
+
       function renderGalleryWall(categoryKey) {
         currentWallKey = categoryKey;
         const upper = categoryKey.toUpperCase();
@@ -2217,9 +2468,13 @@
 
         frames.forEach(function (item, idx) {
           const wood = WOOD_VARIANTS[idx % WOOD_VARIANTS.length];
+          const shapeCls = categoryKey === "about"
+            ? (ABOUT_SHAPES[idx] || "")
+            : (frames.length === 15 ? (CERT_SHAPES[idx] || "") : "");
           const frameItem = Object.assign({}, item, {
             category: upper,
             woodCls: wood.cls,
+            shapeCls: shapeCls,
             woodName: wood.name
           });
 
@@ -2232,10 +2487,12 @@
           } else {
             frameBtn.type = "button";
           }
-          const posCls = frames.length === 10
-            ? (" pos-" + (idx + 1))
-            : (frames.length === 8 ? (" salon8-" + (idx + 1)) : "");
-          frameBtn.className = "wood-frame " + wood.cls + posCls;
+          const posCls = frames.length === 15
+            ? (" cert15-" + (idx + 1) + (frameItem.orientation === "portrait" ? " cert-portrait" : " cert-landscape"))
+            : (frames.length === 10
+              ? (" pos-" + (idx + 1))
+              : (frames.length === 9 ? (" salon9-" + (idx + 1)) : ""));
+          frameBtn.className = "wood-frame " + wood.cls + (shapeCls ? (" " + shapeCls) : "") + posCls;
           frameBtn.setAttribute("role", "listitem");
           frameBtn.setAttribute("aria-label", frameItem.title + " (" + (frameItem.handle || wood.name + " frame") + ")");
 
@@ -2250,6 +2507,15 @@
                   '<span class="frame-social-arrow">OPEN ↗</span>' +
                 '</div>' +
               '</div>';
+          } else if (frameItem.kind === "cert" && frameItem.imgSrc) {
+            innerContent =
+              '<div class="frame-photo-inner is-cert-wrap">' +
+                '<img src="' + escapeHtml(frameItem.imgSrc) + '" alt="' + escapeHtml(frameItem.title) + '" class="is-cert" />' +
+              '</div>' +
+              '<div class="cert-plate-caption">' +
+                '<strong>' + escapeHtml(frameItem.index) + '</strong>' +
+                '<span>' + escapeHtml(frameItem.title) + '</span>' +
+              '</div>';
           } else if (frameItem.kind === "photo" && frameItem.imgSrc) {
             const imgCls = [
               frameItem.contain ? "is-contain" : "",
@@ -2257,7 +2523,7 @@
             ].filter(Boolean).join(" ");
             innerContent =
               '<div class="frame-photo-inner">' +
-                '<img src="' + escapeHtml(frameItem.imgSrc) + '" alt="' + escapeHtml(frameItem.title) + '" class="' + imgCls + '" loading="lazy" />' +
+                '<img src="' + escapeHtml(frameItem.imgSrc) + '" alt="' + escapeHtml(frameItem.title) + '" class="' + imgCls + '" />' +
                 (frameItem.badge ? '<span class="frame-photo-badge">' + escapeHtml(frameItem.badge) + '</span>' : '') +
               '</div>';
           } else {
@@ -2585,7 +2851,7 @@
               '<span>DISPLAY FILE</span>' +
               '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' +
             '</button>' +
-            '<a class="pill-btn" href="https://wa.me/6285778120332?text=' + waMsg + '" target="_blank" rel="noopener noreferrer">' +
+            '<a class="pill-btn" href="https://wa.me/6281372406462?text=' + waMsg + '" target="_blank" rel="noopener noreferrer">' +
               '<span>FULL ACCESS</span>' +
               '<svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>' +
             '</a>';
@@ -2739,7 +3005,12 @@
         photoModalCaption.textContent = item.title + " · " + item.woodName.toUpperCase();
 
         let expandedInner = innerContent;
-        if (item.kind !== "photo" && item.fullCopy) {
+        if (item.kind === "cert" && item.imgSrc) {
+          expandedInner =
+            '<div class="frame-photo-inner is-cert-wrap">' +
+              '<img src="' + escapeHtml(item.imgSrc) + '" alt="' + escapeHtml(item.title) + '" class="is-cert" />' +
+            '</div>';
+        } else if (item.kind !== "photo" && item.fullCopy) {
           expandedInner =
             '<div class="frame-text-inner">' +
               '<span class="frame-text-kicker">' + escapeHtml(item.kicker || "") + '</span>' +
@@ -2747,6 +3018,10 @@
               '<p class="frame-text-copy">' + escapeHtml(item.fullCopy) + '</p>' +
             '</div>';
         }
+
+        const certMetaHtml = (item.kind === "cert" && item.fullCopy)
+          ? '<div class="lightbox-cert-meta">' + escapeHtml(item.fullCopy) + '</div>'
+          : '';
 
         let actionBarHtml = "";
         if (item.actionLabel) {
@@ -2760,7 +3035,7 @@
         photoZoomWrap.innerHTML =
           '<div class="wood-frame ' + item.woodCls + '">' +
             '<div class="frame-mat">' + expandedInner + '</div>' +
-          '</div>' + actionBarHtml;
+          '</div>' + certMetaHtml + actionBarHtml;
 
         const actionBtn = document.getElementById("lightboxActionBtn");
         if (actionBtn && typeof item.onAction === "function") {
