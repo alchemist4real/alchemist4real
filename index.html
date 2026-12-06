@@ -299,146 +299,6 @@
     }
 
     /* =====================================================
-       LIVELINGS SOLAR STICKMAN MASCOT LAYER
-       ===================================================== */
-    .mascot-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 12;
-    }
-
-    .mascot-walker {
-      position: fixed;
-      left: 0;
-      top: 0;
-      width: 220px;
-      height: 220px;
-      pointer-events: none;
-      cursor: pointer;
-      will-change: transform, opacity;
-      transform-origin: center bottom;
-      filter: drop-shadow(0 12px 18px rgba(0, 10, 56, 0.42));
-      opacity: 0;
-    }
-
-    .mascot-walker.is-active {
-      pointer-events: auto;
-    }
-
-    .mascot-walker live-ling {
-      width: 220px;
-      height: 220px;
-      display: block;
-    }
-
-    /* SUPER HUGE UPSIDE-DOWN HALF-BODY HORROR HANGING FROM TOP EDGE */
-    .mascot-horror-wrap {
-      position: fixed;
-      top: 0;
-      left: 50%;
-      width: min(94vw, 620px);
-      height: min(94vw, 620px);
-      margin-left: calc(min(94vw, 620px) * -0.5);
-      pointer-events: none;
-      cursor: pointer;
-      z-index: 19;
-      opacity: 0;
-      transform: translate3d(0, -105%, 0);
-      will-change: transform, opacity;
-      filter: drop-shadow(0 30px 52px rgba(0, 4, 24, 0.85));
-    }
-
-    .mascot-horror-wrap.is-active {
-      pointer-events: auto;
-    }
-
-    .mascot-horror-flip {
-      width: 100%;
-      height: 100%;
-      transform: rotate(180deg);
-      animation: horrorCreepSway 3.2s ease-in-out infinite alternate;
-    }
-
-    .mascot-horror-flip live-ling {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .horror-hire-sign {
-      position: absolute;
-      left: 50%;
-      bottom: 8%;
-      transform: translateX(-50%) rotate(-1.5deg);
-      background: #F4F2EC;
-      border: 5px solid #161104;
-      padding: 10px 34px;
-      box-shadow: 0 14px 28px rgba(0, 8, 40, 0.55);
-      pointer-events: none;
-    }
-
-    .horror-hire-sign span {
-      font-family: 'Anton', 'Impact', sans-serif;
-      font-size: clamp(2.4rem, 6.2vw, 4.4rem);
-      line-height: 1;
-      letter-spacing: 0.05em;
-      color: #0033FF;
-      white-space: nowrap;
-      display: block;
-    }
-
-    @keyframes horrorCreepSway {
-      0%   { transform: rotate(178.4deg) translateY(0px); }
-      50%  { transform: rotate(181.6deg) translateY(-10px); }
-      100% { transform: rotate(179.2deg) translateY(-2px); }
-    }
-
-    /* Compact floating mascot status toast */
-    .mascot-toast {
-      position: fixed;
-      left: 50%;
-      bottom: 76px;
-      transform: translate(-50%, 10px);
-      z-index: 65;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: rgba(244, 242, 236, 0.96);
-      color: var(--ink);
-      border: 1.5px solid rgba(20, 20, 20, 0.22);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      box-shadow: 0 10px 28px rgba(0, 10, 48, 0.28);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.24s var(--ease-smooth), transform 0.24s var(--ease-smooth);
-      white-space: nowrap;
-      max-width: calc(100vw - 24px);
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .mascot-toast.is-visible {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    @media (max-width: 680px) {
-      .mascot-walker { width: 170px; height: 170px; }
-      .mascot-walker live-ling { width: 170px; height: 170px; }
-      .mascot-horror-wrap {
-        width: min(98vw, 430px);
-        height: min(98vw, 430px);
-        margin-left: calc(min(98vw, 430px) * -0.5);
-      }
-      .horror-hire-sign { padding: 8px 22px; border-width: 4px; }
-    }
-
-    /* =====================================================
        LONG 2D BLACK SUIT-ARM LAYER (ZIGZAG DRAG)
        ===================================================== */
     #handsLayer {
@@ -755,33 +615,33 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      padding: 84px 24px 80px;
+      padding: 58px 20px 20px;
       -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
+      touch-action: pan-x pan-y;
     }
 
     .wall-zoom-canvas {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 0 auto;
+      margin: auto;
       transform-origin: top center;
       zoom: var(--wall-zoom, 1);
       transition: zoom 0.28s var(--ease-smooth);
       width: 100%;
-      max-width: 980px;
+      max-width: 1020px;
     }
 
     .wall-header {
-      margin-bottom: 30px;
+      margin-bottom: 14px;
       text-align: center;
       user-select: none;
     }
 
     .wall-subtitle {
-      margin-top: 8px;
+      margin-top: 5px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -791,22 +651,37 @@
     .salon-wall-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      grid-auto-rows: 34px;
-      gap: 16px;
+      grid-auto-rows: 22px;
+      gap: 10px;
       width: 100%;
-      max-width: 920px;
+      max-width: 720px;
+      margin: 0 auto;
       align-items: stretch;
+    }
+
+    .salon-wall-grid.is-about {
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 22px;
+      gap: 10px;
+      max-width: 720px;
+    }
+
+    .salon-wall-grid.is-certs {
+      grid-template-columns: repeat(14, 1fr);
+      grid-auto-rows: 18px;
+      gap: 9px;
+      max-width: 1000px;
     }
 
     .salon-wall-grid.is-compact {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      grid-auto-rows: minmax(242px, auto);
-      max-width: 1080px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-auto-rows: minmax(195px, auto);
+      max-width: 920px;
     }
 
     .wood-frame {
-      --frame-border: 13px;
+      --frame-border: 7px;
       --wood-base: #5C3A21;
       --wood-grain: repeating-linear-gradient(18deg, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 2px, rgba(255,255,255,0.06) 2px, rgba(255,255,255,0.06) 5px);
 
@@ -858,13 +733,21 @@
     .frame-mat {
       flex: 1;
       background: #FAF8F2;
-      padding: 12px;
+      padding: 7px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22);
       overflow: hidden;
       width: 100%;
+    }
+
+    .salon-wall-grid.is-certs .wood-frame {
+      --frame-border: 6px;
+    }
+
+    .salon-wall-grid.is-certs .frame-mat {
+      padding: 5px;
     }
 
     .frame-photo-inner {
@@ -882,6 +765,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 18%;
       display: block;
     }
 
@@ -908,13 +792,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 6px 2px 0;
+      gap: 5px;
+      padding: 3px 2px 0;
       border-top: 1px solid rgba(20, 20, 20, 0.12);
-      margin-top: 6px;
+      margin-top: 3px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 8.5px;
-      line-height: 1.25;
+      font-size: 7.5px;
+      line-height: 1.2;
       color: var(--ink);
       flex-shrink: 0;
     }
@@ -973,17 +857,18 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 4px 3px;
+      justify-content: center;
+      gap: 3px;
+      padding: 3px 4px;
       color: var(--ink);
       min-height: 0;
     }
 
     .frame-text-kicker {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--blue);
       white-space: nowrap;
@@ -993,21 +878,21 @@
 
     .frame-text-title {
       font-family: 'Anton', 'Impact', sans-serif;
-      font-size: clamp(1rem, 1.55vw, 1.38rem);
+      font-size: clamp(0.86rem, 1.25vw, 1.06rem);
       line-height: 0.98;
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--ink);
-      margin: 4px 0;
+      margin: 1px 0;
       word-break: break-word;
     }
 
     .frame-text-copy {
-      font-size: 10.5px;
-      line-height: 1.42;
+      font-size: 9px;
+      line-height: 1.32;
       color: var(--ink-muted);
       display: -webkit-box;
-      -webkit-line-clamp: 4;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -1016,25 +901,24 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 6px 4px;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
       color: var(--ink);
       min-height: 0;
     }
 
     .frame-social-icon-wrap {
-      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 0;
       color: var(--ink);
       transition: color 0.24s ease, transform 0.24s ease;
     }
 
     .frame-social-icon-wrap svg {
-      width: 44px;
-      height: 44px;
+      width: 34px;
+      height: 34px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.75;
@@ -1049,35 +933,7 @@
 
     .wood-frame:hover .frame-social-icon-wrap {
       color: var(--blue);
-      transform: scale(1.06);
-    }
-
-    .frame-social-foot {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(20, 20, 20, 0.12);
-    }
-
-    .frame-social-handle {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--ink);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .frame-social-arrow {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--blue);
-      flex-shrink: 0;
+      transform: scale(1.08);
     }
 
     .pos-1  { grid-column: 1 / span 2;  grid-row: 3 / span 4; }
@@ -1093,12 +949,12 @@
 
     /* Eclectic Collector Frame Silhouettes */
     .wood-frame.shape-arch {
-      border-radius: 999px 999px 10px 10px;
+      border-radius: 999px 999px 8px 8px;
       overflow: hidden;
     }
     .wood-frame.shape-arch .frame-mat {
-      border-radius: 999px 999px 4px 4px;
-      padding: 20px 12px 12px;
+      border-radius: 999px 999px 3px 3px;
+      padding: 12px 6px 6px;
     }
     .wood-frame.shape-arch .frame-photo-inner {
       border-radius: 999px 999px 2px 2px;
@@ -1110,26 +966,17 @@
       align-self: center;
       justify-self: center;
       width: 100%;
-      max-width: 196px;
+      max-width: 108px;
       overflow: hidden;
     }
     .wood-frame.shape-round .frame-mat {
       border-radius: 50%;
-      padding: 14px;
+      padding: 6px;
       text-align: center;
     }
     .wood-frame.shape-round .frame-social-inner {
       align-items: center;
       padding: 2px;
-    }
-    .wood-frame.shape-round .frame-social-foot {
-      width: 100%;
-      justify-content: center;
-      border-top: none;
-      padding-top: 2px;
-    }
-    .wood-frame.shape-round .frame-social-arrow {
-      display: none;
     }
 
     .wood-frame.shape-pill {
@@ -1138,22 +985,22 @@
     }
     .wood-frame.shape-pill .frame-mat {
       border-radius: 999px;
-      padding: 18px 12px;
+      padding: 8px 6px;
     }
 
     .wood-frame.shape-soft {
-      border-radius: 26px;
+      border-radius: 16px;
       overflow: hidden;
     }
     .wood-frame.shape-soft .frame-mat {
-      border-radius: 14px;
+      border-radius: 9px;
     }
 
     .wood-frame.shape-chamfer {
-      clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
     }
     .wood-frame.shape-chamfer .frame-mat {
-      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+      clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
     }
 
     /* Keep certificate document window intact & legible inside shaped wood/matte */
@@ -1161,33 +1008,33 @@
       border-radius: 2px;
     }
 
-    /* Eclectic 9-frame Salon Gallery Mosaic (ABOUT Wall) */
-    .salon9-1 { grid-column: 5 / span 3;  grid-row: 1 / span 7; }
-    .salon9-2 { grid-column: 2 / span 3;  grid-row: 2 / span 5; }
-    .salon9-3 { grid-column: 8 / span 4;  grid-row: 1 / span 5; }
-    .salon9-4 { grid-column: 1 / span 4;  grid-row: 7 / span 5; }
-    .salon9-5 { grid-column: 8 / span 2;  grid-row: 6 / span 4; }
-    .salon9-6 { grid-column: 10 / span 3; grid-row: 6 / span 4; }
-    .salon9-7 { grid-column: 5 / span 3;  grid-row: 8 / span 4; }
-    .salon9-8 { grid-column: 3 / span 3;  grid-row: 12 / span 4; }
-    .salon9-9 { grid-column: 8 / span 3;  grid-row: 10 / span 4; }
+    /* Balanced, Centered & No-Scroll 9-frame Salon Mosaic (ABOUT Wall) */
+    .salon9-1 { grid-column: 5 / span 4;  grid-row: 1 / span 7; }
+    .salon9-2 { grid-column: 1 / span 4;  grid-row: 2 / span 4; }
+    .salon9-3 { grid-column: 9 / span 4;  grid-row: 2 / span 4; }
+    .salon9-4 { grid-column: 5 / span 4;  grid-row: 8 / span 4; }
+    .salon9-5 { grid-column: 1 / span 2;  grid-row: 7 / span 4; }
+    .salon9-6 { grid-column: 3 / span 2;  grid-row: 8 / span 4; }
+    .salon9-7 { grid-column: 6 / span 2;  grid-row: 12 / span 3; }
+    .salon9-8 { grid-column: 9 / span 2;  grid-row: 8 / span 4; }
+    .salon9-9 { grid-column: 11 / span 2; grid-row: 7 / span 4; }
 
-    /* Eclectic 15-frame Salon Gallery Mosaic (CERTIFICATE Wall: 10 Landscape + 5 Portrait) */
-    .cert15-1  { grid-column: 4 / span 5;  grid-row: 1 / span 6; }
-    .cert15-2  { grid-column: 1 / span 3;  grid-row: 2 / span 4; }
-    .cert15-3  { grid-column: 9 / span 3;  grid-row: 1 / span 7; }
-    .cert15-4  { grid-column: 1 / span 4;  grid-row: 6 / span 5; }
-    .cert15-5  { grid-column: 5 / span 4;  grid-row: 7 / span 5; }
-    .cert15-6  { grid-column: 9 / span 4;  grid-row: 8 / span 5; }
-    .cert15-7  { grid-column: 1 / span 3;  grid-row: 11 / span 7; }
-    .cert15-8  { grid-column: 4 / span 3;  grid-row: 12 / span 7; }
-    .cert15-9  { grid-column: 7 / span 4;  grid-row: 13 / span 5; }
-    .cert15-10 { grid-column: 10 / span 3; grid-row: 18 / span 7; }
-    .cert15-11 { grid-column: 1 / span 3;  grid-row: 18 / span 7; }
-    .cert15-12 { grid-column: 4 / span 3;  grid-row: 19 / span 4; }
-    .cert15-13 { grid-column: 7 / span 3;  grid-row: 18 / span 4; }
-    .cert15-14 { grid-column: 4 / span 3;  grid-row: 23 / span 4; }
-    .cert15-15 { grid-column: 7 / span 3;  grid-row: 22 / span 4; }
+    /* Balanced, Centered & No-Scroll 15-frame Salon Mosaic (CERTIFICATE Wall: 10L + 5P) */
+    .cert15-1  { grid-column: 6 / span 4;  grid-row: 1 / span 5; }
+    .cert15-2  { grid-column: 1 / span 3;  grid-row: 2 / span 5; }
+    .cert15-3  { grid-column: 4 / span 2;  grid-row: 1 / span 6; }
+    .cert15-4  { grid-column: 12 / span 3; grid-row: 2 / span 5; }
+    .cert15-5  { grid-column: 1 / span 3;  grid-row: 7 / span 5; }
+    .cert15-6  { grid-column: 6 / span 4;  grid-row: 6 / span 5; }
+    .cert15-7  { grid-column: 10 / span 2; grid-row: 1 / span 6; }
+    .cert15-8  { grid-column: 4 / span 2;  grid-row: 7 / span 6; }
+    .cert15-9  { grid-column: 12 / span 3; grid-row: 7 / span 5; }
+    .cert15-10 { grid-column: 10 / span 2; grid-row: 7 / span 6; }
+    .cert15-11 { grid-column: 7 / span 2;  grid-row: 11 / span 6; }
+    .cert15-12 { grid-column: 1 / span 3;  grid-row: 12 / span 5; }
+    .cert15-13 { grid-column: 4 / span 3;  grid-row: 13 / span 5; }
+    .cert15-14 { grid-column: 9 / span 3;  grid-row: 13 / span 5; }
+    .cert15-15 { grid-column: 12 / span 3; grid-row: 12 / span 5; }
 
     /* =====================================================
        OPENED BOOK READER
@@ -1524,12 +1371,9 @@
     .connect-tile {
       aspect-ratio: 1 / 1;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      gap: 6px;
-      padding: 10px 8px;
+      padding: 12px;
       border-radius: 14px;
       border: 1px solid rgba(20, 20, 20, 0.16);
       background: #FFFFFF;
@@ -1540,8 +1384,8 @@
     }
 
     .connect-tile svg {
-      width: 28px;
-      height: 28px;
+      width: 34px;
+      height: 34px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.8;
@@ -1561,26 +1405,6 @@
         color: var(--blue);
         transform: translateY(-2px);
       }
-    }
-
-    .connect-tile-kicker {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--blue);
-      line-height: 1.1;
-    }
-
-    .connect-tile-val {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     .wh-field-label {
@@ -1631,7 +1455,7 @@
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
       }
-      .mascot-walker, .mascot-horror-wrap, #handsLayer {
+      #handsLayer {
         filter: none !important;
       }
       .book-spread { grid-template-columns: 1fr; min-height: auto; }
@@ -1640,46 +1464,98 @@
       .spread-page-left { border-right: none; border-bottom: 1px solid rgba(20,20,20,0.14); padding-right: 22px; }
       .spread-page-right { padding-left: 22px; }
 
-      .salon-wall-grid {
-        grid-template-columns: repeat(2, 1fr);
-        grid-auto-rows: auto;
-        gap: 14px;
+      .wall-scroll-stage {
+        padding: 56px 12px 16px;
       }
 
-      .salon-wall-grid .wood-frame {
-        grid-column: auto !important;
-        grid-row: auto !important;
-        min-height: 205px;
+      .wall-header {
+        margin-bottom: 10px;
       }
 
-      .salon-wall-grid .salon9-1,
-      .salon-wall-grid .cert15-1 {
-        grid-column: 1 / -1 !important;
-        width: min(100%, 340px);
-        justify-self: center;
+      .salon-wall-grid.is-about {
+        grid-template-columns: repeat(10, 1fr);
+        grid-auto-rows: 17px;
+        gap: 6px;
+        max-width: 366px;
       }
 
-      .salon-wall-grid .salon9-1 {
-        max-width: 270px;
-        min-height: 280px;
+      .salon-wall-grid.is-about .wood-frame {
+        --frame-border: 5px;
       }
 
-      .salon-wall-grid .wood-frame.shape-round {
-        aspect-ratio: 1 / 1;
-        max-width: 176px;
-        min-height: 0;
-        justify-self: center;
+      .salon-wall-grid.is-about .frame-mat {
+        padding: 4px;
       }
 
-      .salon-wall-grid .wood-frame.cert-landscape {
-        aspect-ratio: 1.4 / 1;
-        min-height: 0;
+      .salon-wall-grid.is-about .frame-text-title {
+        font-size: 0.72rem;
       }
 
-      .salon-wall-grid .wood-frame.cert-portrait {
-        aspect-ratio: 0.72 / 1;
-        min-height: 0;
+      .salon-wall-grid.is-about .frame-text-copy {
+        font-size: 7.5px;
+        line-height: 1.24;
+        -webkit-line-clamp: 4;
       }
+
+      .salon-wall-grid.is-about .frame-social-icon-wrap svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .salon-wall-grid.is-about .wood-frame.shape-round {
+        max-width: 66px;
+      }
+
+      .salon-wall-grid.is-about .salon9-1 { grid-column: 4 / span 4; grid-row: 1 / span 8; }
+      .salon-wall-grid.is-about .salon9-2 { grid-column: 1 / span 3; grid-row: 2 / span 6; }
+      .salon-wall-grid.is-about .salon9-3 { grid-column: 8 / span 3; grid-row: 2 / span 6; }
+      .salon-wall-grid.is-about .salon9-4 { grid-column: 2 / span 8; grid-row: 9 / span 4; }
+      .salon-wall-grid.is-about .salon9-5 { grid-column: 1 / span 2; grid-row: 14 / span 3; }
+      .salon-wall-grid.is-about .salon9-6 { grid-column: 3 / span 2; grid-row: 13 / span 3; }
+      .salon-wall-grid.is-about .salon9-7 { grid-column: 5 / span 2; grid-row: 14 / span 3; }
+      .salon-wall-grid.is-about .salon9-8 { grid-column: 7 / span 2; grid-row: 13 / span 3; }
+      .salon-wall-grid.is-about .salon9-9 { grid-column: 9 / span 2; grid-row: 14 / span 3; }
+
+      .salon-wall-grid.is-certs {
+        grid-template-columns: repeat(6, 1fr);
+        grid-auto-rows: 15px;
+        gap: 6px;
+        max-width: 366px;
+      }
+
+      .salon-wall-grid.is-certs .wood-frame {
+        --frame-border: 4px;
+      }
+
+      .salon-wall-grid.is-certs .frame-mat {
+        padding: 3px;
+      }
+
+      .salon-wall-grid.is-certs .wood-frame.shape-arch .frame-mat {
+        padding: 7px 3px 3px;
+      }
+
+      .salon-wall-grid.is-certs .cert-plate-caption {
+        font-size: 6.5px;
+        padding: 2px 1px 0;
+        margin-top: 2px;
+      }
+
+      .salon-wall-grid.is-certs .cert15-2  { grid-column: 1 / span 2; grid-row: 1 / span 4; }
+      .salon-wall-grid.is-certs .cert15-1  { grid-column: 3 / span 2; grid-row: 1 / span 5; }
+      .salon-wall-grid.is-certs .cert15-4  { grid-column: 5 / span 2; grid-row: 1 / span 4; }
+      .salon-wall-grid.is-certs .cert15-3  { grid-column: 1 / span 2; grid-row: 5 / span 6; }
+      .salon-wall-grid.is-certs .cert15-5  { grid-column: 3 / span 2; grid-row: 6 / span 4; }
+      .salon-wall-grid.is-certs .cert15-7  { grid-column: 5 / span 2; grid-row: 5 / span 6; }
+      .salon-wall-grid.is-certs .cert15-6  { grid-column: 1 / span 2; grid-row: 11 / span 4; }
+      .salon-wall-grid.is-certs .cert15-8  { grid-column: 3 / span 2; grid-row: 10 / span 6; }
+      .salon-wall-grid.is-certs .cert15-9  { grid-column: 5 / span 2; grid-row: 11 / span 4; }
+      .salon-wall-grid.is-certs .cert15-10 { grid-column: 1 / span 2; grid-row: 15 / span 6; }
+      .salon-wall-grid.is-certs .cert15-12 { grid-column: 3 / span 2; grid-row: 16 / span 4; }
+      .salon-wall-grid.is-certs .cert15-11 { grid-column: 5 / span 2; grid-row: 15 / span 6; }
+      .salon-wall-grid.is-certs .cert15-13 { grid-column: 1 / span 2; grid-row: 21 / span 4; }
+      .salon-wall-grid.is-certs .cert15-14 { grid-column: 3 / span 2; grid-row: 20 / span 4; }
+      .salon-wall-grid.is-certs .cert15-15 { grid-column: 5 / span 2; grid-row: 21 / span 4; }
 
       .room-footer {
         grid-template-columns: 1fr;
@@ -1728,20 +1604,6 @@
 <body>
   <!-- 3D Modular Box Stack -->
   <div id="viewport"></div>
-
-  <!-- Live Livelings Solar Yellow Stickman Mascot (Solis) -->
-  <div class="mascot-layer" id="mascotLayer">
-    <div class="mascot-walker" id="mascotWalker" title="Tap Solis">
-      <live-ling id="solisWalker" character="alchemist" state="working" palette="solar" style="width:100%;height:100%"></live-ling>
-    </div>
-    <div class="mascot-horror-wrap" id="mascotHorror" title="Connect or Hire Me">
-      <div class="mascot-horror-flip">
-        <live-ling id="solisHorror" character="alchemist" state="idle" palette="solar" style="width:100%;height:100%"></live-ling>
-      </div>
-      <div class="horror-hire-sign"><span>HIRE ME!!</span></div>
-    </div>
-  </div>
-  <div class="mascot-toast" id="mascotToast" role="status" aria-live="polite"></div>
 
   <!-- Long 2D Black Suit-Arm Layer (Zigzag Drag) -->
   <div id="handsLayer" aria-hidden="true"></div>
@@ -1901,35 +1763,23 @@
       </div>
       <p class="wh-modal-sub" id="connectModalSub">Direct channels &amp; scannable QR codes to collaborate or hire directly.</p>
       <div class="connect-grid">
-        <a href="https://github.com/alchemist4real" target="_blank" rel="noopener noreferrer" class="connect-tile">
+        <a href="https://github.com/alchemist4real" target="_blank" rel="noopener noreferrer" class="connect-tile" aria-label="GitHub @alchemist4real" title="GitHub — @alchemist4real">
           <svg class="is-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.57 7.18 9.96.52.1.72-.23.72-.5v-1.76c-2.92.63-3.54-1.41-3.54-1.41-.48-1.22-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.05.07 1.61 1.08 1.61 1.08.94 1.61 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.4-2.33-.27-4.78-1.17-4.78-5.18 0-1.15.41-2.08 1.08-2.82-.11-.27-.47-1.33.1-2.77 0 0 .88-.28 2.89 1.08a10.03 10.03 0 0 1 5.26 0c2.01-1.36 2.89-1.08 2.89-1.08.57 1.44.21 2.5.1 2.77.67.74 1.08 1.67 1.08 2.82 0 4.02-2.46 4.91-4.8 5.17.38.32.72.97.72 1.95v2.89c0 .28.19.6.72.5A10.51 10.51 0 0 0 22.5 12c0-5.8-4.7-10.5-10.5-10.5z"/></svg>
-          <span class="connect-tile-kicker">GitHub</span>
-          <span class="connect-tile-val">@alchemist4real</span>
         </a>
-        <a href="https://wa.me/6281372406462" target="_blank" rel="noopener noreferrer" class="connect-tile">
+        <a href="https://wa.me/6281372406462" target="_blank" rel="noopener noreferrer" class="connect-tile" aria-label="WhatsApp +62 813-7240-6462" title="WhatsApp — +62 813-7240-6462">
           <svg class="is-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.52 14.07c-.24.67-1.37 1.28-1.88 1.36-.49.07-1.11.1-1.79-.11-.42-.13-.95-.31-1.63-.6-2.86-1.23-4.73-4.12-4.87-4.31-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.8 1.97.87 2.11.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.09 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.69-.17 1.36z"/></svg>
-          <span class="connect-tile-kicker">WhatsApp</span>
-          <span class="connect-tile-val">+62 813…</span>
         </a>
-        <a href="https://instagram.com/alchemist4real" target="_blank" rel="noopener noreferrer" class="connect-tile">
+        <a href="https://instagram.com/alchemist4real" target="_blank" rel="noopener noreferrer" class="connect-tile" aria-label="Instagram Lab @alchemist4real" title="IG Lab — @alchemist4real">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
-          <span class="connect-tile-kicker">IG Lab</span>
-          <span class="connect-tile-val">@alchemist4real</span>
         </a>
-        <a href="https://instagram.com/muqorrobn" target="_blank" rel="noopener noreferrer" class="connect-tile">
+        <a href="https://instagram.com/muqorrobn" target="_blank" rel="noopener noreferrer" class="connect-tile" aria-label="Instagram Personal @muqorrobn" title="IG Personal — @muqorrobn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
-          <span class="connect-tile-kicker">IG Personal</span>
-          <span class="connect-tile-val">@muqorrobn</span>
         </a>
-        <a href="https://www.linkedin.com/in/alchemist4real/" id="connectLinkedinTile" target="_blank" rel="noopener noreferrer" class="connect-tile">
+        <a href="https://www.linkedin.com/in/alchemist4real/" id="connectLinkedinTile" target="_blank" rel="noopener noreferrer" class="connect-tile" aria-label="LinkedIn Ahmad Muqorrobin" title="LinkedIn — Ahmad Muqorrobin">
           <svg class="is-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.5 18.2H5.8V9.7h2.7v8.5zM7.15 8.55a1.57 1.57 0 1 1 0-3.14 1.57 1.57 0 0 1 0 3.14zM18.3 18.2h-2.7v-4.2c0-1-.02-2.29-1.4-2.29-1.4 0-1.61 1.09-1.61 2.22v4.27H9.9V9.7h2.59v1.16h.04c.36-.68 1.24-1.4 2.55-1.4 2.73 0 3.22 1.8 3.22 4.13v4.61z"/></svg>
-          <span class="connect-tile-kicker">LinkedIn</span>
-          <span class="connect-tile-val">Ahmad M.</span>
         </a>
-        <a href="https://sociabuzz.com/alchemist4real/donate" target="_blank" rel="noopener noreferrer" class="connect-tile">
+        <a href="https://sociabuzz.com/alchemist4real/donate" target="_blank" rel="noopener noreferrer" class="connect-tile" aria-label="Support via SociaBuzz" title="Support — SociaBuzz">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7-4.35-7-10a4.25 4.25 0 0 1 7-3.2A4.25 4.25 0 0 1 19 10.5c0 5.65-7 10-7 10z"/></svg>
-          <span class="connect-tile-kicker">Support</span>
-          <span class="connect-tile-val">SociaBuzz</span>
         </a>
       </div>
       <span class="wh-field-label">Quick QR Codes</span>
@@ -2012,7 +1862,6 @@
       const container = document.getElementById("viewport");
       const handsLayer = document.getElementById("handsLayer");
       const roomFooter = document.getElementById("roomFooter");
-      const mascotToast = document.getElementById("mascotToast");
 
       const footerTitle = document.getElementById("footerTitle");
       const footerLocation = document.getElementById("footerLocation");
@@ -2143,18 +1992,6 @@
       // =========================================================
       // 3. IDENTITY SYNC & MODALS
       // =========================================================
-      let toastTimer = null;
-      function showStatusToast(message) {
-        if (!mascotToast) return;
-        mascotToast.textContent = message;
-        mascotToast.classList.add("is-visible");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          mascotToast.classList.remove("is-visible");
-        }, 3200);
-      }
-      window.__showWarehouseToast = showStatusToast;
-
       function syncIdentityUI() {
         const totalBuilds = getCodeItems().length;
 
@@ -2183,21 +2020,18 @@
         if (!el) return;
         el.classList.add("is-open");
         el.setAttribute("aria-hidden", "false");
-        if (window.__onWarehouseOverlayOpen) window.__onWarehouseOverlayOpen(true);
       }
 
       function closeModal(el) {
         if (!el) return;
         el.classList.remove("is-open");
         el.setAttribute("aria-hidden", "true");
-        if (window.__onWarehouseOverlayOpen) window.__onWarehouseOverlayOpen(false);
       }
 
       function openConnectModal() {
         syncIdentityUI();
         openModal(connectModal);
       }
-      window.__openWarehouseConnect = openConnectModal;
 
       footerConnectBtn.addEventListener("click", openConnectModal);
       closeConnectModalBtn.addEventListener("click", function () { closeModal(connectModal); });
@@ -2418,32 +2252,32 @@
 
       const ABOUT_SHAPES = [
         "shape-arch",
-        "shape-chamfer",
         "",
         "shape-soft",
-        "shape-round",
-        "shape-round",
         "shape-chamfer",
         "shape-round",
-        "shape-pill"
+        "shape-pill",
+        "shape-chamfer",
+        "shape-pill",
+        "shape-round"
       ];
 
       const CERT_SHAPES = [
         "shape-chamfer",
         "shape-soft",
         "shape-arch",
-        "shape-chamfer",
-        "",
         "shape-soft",
-        "shape-arch",
-        "shape-pill",
+        "",
         "shape-chamfer",
         "shape-arch",
-        "",
-        "shape-soft",
         "shape-chamfer",
+        "",
+        "shape-chamfer",
+        "shape-arch",
         "shape-soft",
-        ""
+        "",
+        "",
+        "shape-soft"
       ];
 
       function renderGalleryWall(categoryKey) {
@@ -2464,7 +2298,9 @@
 
         const frames = categoryKey === "about" ? buildAboutFrames() : buildCertificateFrames();
         salonWallGrid.innerHTML = "";
-        salonWallGrid.classList.toggle("is-compact", frames.length < 8);
+        salonWallGrid.classList.toggle("is-about", categoryKey === "about");
+        salonWallGrid.classList.toggle("is-certs", categoryKey !== "about" && frames.length === 15);
+        salonWallGrid.classList.toggle("is-compact", categoryKey !== "about" && frames.length < 8);
 
         frames.forEach(function (item, idx) {
           const wood = WOOD_VARIANTS[idx % WOOD_VARIANTS.length];
@@ -2495,17 +2331,15 @@
           frameBtn.className = "wood-frame " + wood.cls + (shapeCls ? (" " + shapeCls) : "") + posCls;
           frameBtn.setAttribute("role", "listitem");
           frameBtn.setAttribute("aria-label", frameItem.title + " (" + (frameItem.handle || wood.name + " frame") + ")");
+          if (isDirectSocial) {
+            frameBtn.title = (frameItem.kicker || frameItem.title) + (frameItem.handle ? (" — " + frameItem.handle) : "");
+          }
 
           let innerContent = "";
           if (isDirectSocial) {
             innerContent =
               '<div class="frame-social-inner">' +
-                '<span class="frame-text-kicker">' + escapeHtml(frameItem.kicker || "SOCIAL") + '</span>' +
                 '<div class="frame-social-icon-wrap">' + (SOCIAL_SVGS[frameItem.socialKey] || "") + '</div>' +
-                '<div class="frame-social-foot">' +
-                  '<span class="frame-social-handle">' + escapeHtml(frameItem.handle || frameItem.title) + '</span>' +
-                  '<span class="frame-social-arrow">OPEN ↗</span>' +
-                '</div>' +
               '</div>';
           } else if (frameItem.kind === "cert" && frameItem.imgSrc) {
             innerContent =
@@ -2973,13 +2807,11 @@
 
         readerOverlay.classList.add("is-open");
         readerOverlay.setAttribute("aria-hidden", "false");
-        if (window.__onWarehouseOverlayOpen) window.__onWarehouseOverlayOpen(true);
       }
 
       function closeBookReader() {
         readerOverlay.classList.remove("is-open");
         readerOverlay.setAttribute("aria-hidden", "true");
-        if (window.__onWarehouseOverlayOpen) window.__onWarehouseOverlayOpen(false);
       }
 
       zoomInBtn.addEventListener("click", function () {
@@ -3044,13 +2876,11 @@
 
         photoModal.classList.add("is-open");
         photoModal.setAttribute("aria-hidden", "false");
-        if (window.__onWarehouseOverlayOpen) window.__onWarehouseOverlayOpen(true);
       }
 
       function closePhotoLightbox() {
         photoModal.classList.remove("is-open");
         photoModal.setAttribute("aria-hidden", "true");
-        if (window.__onWarehouseOverlayOpen) window.__onWarehouseOverlayOpen(false);
       }
 
       photoZoomToggleBtn.addEventListener("click", function () {
@@ -3070,14 +2900,12 @@
         linkIframe.setAttribute("src", url);
         iframeModal.classList.add("is-open");
         iframeModal.setAttribute("aria-hidden", "false");
-        if (window.__onWarehouseOverlayOpen) window.__onWarehouseOverlayOpen(true);
       }
 
       function closeIframeViewer() {
         iframeModal.classList.remove("is-open");
         iframeModal.setAttribute("aria-hidden", "true");
         linkIframe.setAttribute("src", "about:blank");
-        if (window.__onWarehouseOverlayOpen) window.__onWarehouseOverlayOpen(false);
       }
 
       closeIframeModalBtn.addEventListener("click", closeIframeViewer);
@@ -3418,7 +3246,6 @@
       function triggerBoxOpen(boxGroup) {
         if (appMode !== "idle") return;
         appMode = "opening";
-        if (window.__onWarehouseModeChange) window.__onWarehouseModeChange("opening");
         selectedBoxGroup = boxGroup;
         transitionStart = performance.now();
         renderer.domElement.style.cursor = "default";
@@ -3471,7 +3298,6 @@
         wallOverlay.setAttribute("aria-hidden", "true");
 
         appMode = "closing";
-        if (window.__onWarehouseModeChange) window.__onWarehouseModeChange("closing");
         closeStartTime = performance.now();
       }
 
@@ -3728,7 +3554,6 @@
               rackOverlay.classList.add("is-open");
               rackOverlay.setAttribute("aria-hidden", "false");
             }
-            if (window.__onWarehouseModeChange) window.__onWarehouseModeChange(appMode);
           }
         } else if (appMode === "closing" && selectedBoxGroup) {
           moved = true;
@@ -3785,7 +3610,6 @@
             roomFooter.classList.remove("is-hidden");
             appMode = "idle";
             renderer.domElement.style.cursor = "grab";
-            if (window.__onWarehouseModeChange) window.__onWarehouseModeChange("idle");
             needsWebGLRender = true;
           }
         }
@@ -3816,513 +3640,6 @@
         window.addEventListener("load", init);
       }
     })();
-  </script>
-
-  <script type="module">
-    try {
-      const livelings = await import("https://livelings.makerjackie.com/livelings.js");
-      const {
-        defineCharacter,
-        registerCharacter,
-        label,
-        physics,
-        shapes,
-        variant,
-        at,
-        every,
-        chime,
-        whoosh,
-        blip
-      } = livelings;
-
-      const sunHead = () =>
-        shapes.transform(
-          shapes.polar((a) => {
-            const spikes = Math.pow(Math.max(0, Math.cos(a * 10)), 2.4);
-            return 0.74 + 0.29 * spikes;
-          }),
-          0.58,
-          0.58,
-          0,
-          -0.36
-        );
-
-      const alchemistMascot = defineCharacter({
-        id: "alchemist",
-        name: label("Solis", "Solis"),
-        material: label("Solar Sun-Mask Stickman", "Solar Stickman"),
-        tagline: label("A grinning yellow sun-mask stickman with a tie.", "A grinning yellow sun-mask stickman with a tie."),
-        bio: label("Walks the warehouse, peeks behind boxes, and looms from the top with a HIRE ME!! sign.", "Alchemist4real's warehouse mascot."),
-        traits: { en: ["Solar yellow", "Stickman with tie", "Creepy top ghost"] },
-        physics: physics({
-          morphStiffness: 165,
-          morphDamping: 13.5,
-          softStiffness: 245,
-          softDamping: 11.5,
-          hopPower: 3.7,
-          bounce: 0.25,
-          squashiness: 1.05,
-          floaty: true,
-          hover: 0.12,
-          breath: 0.03,
-          stretch: 0.75
-        }),
-        eyes: {
-          w: 0.22,
-          h: 0.15,
-          corner: 0.85,
-          spacing: 0.56,
-          lift: -0.06,
-          topLid: 0.14,
-          bottomLid: 0.08,
-          tilt: 0.06,
-          slant: 0.1,
-          asym: 0
-        },
-        eyeMode: "ink",
-        eyeShine: 0.42,
-        outlineWidth: 0.048,
-        face: { x: 0, y: -0.36, r: 0.34 },
-        rest: sunHead,
-        shapes: {
-          wide: () => shapes.transform(sunHead(), 1.16, 0.84, 0, 0.08),
-          tall: () => shapes.transform(sunHead(), 0.88, 1.16, 0, -0.06),
-          flare: () => shapes.transform(
-            shapes.polar((a) => 0.7 + 0.38 * Math.pow(Math.max(0, Math.cos(a * 10)), 1.8)),
-            0.64,
-            0.64,
-            0,
-            -0.36
-          )
-        },
-        palettes: [
-          { id: "solar",     body: "#E0B422", outline: "#161104", eye: "#110D03", accent: "#0033FF", mark: "#161104" },
-          { id: "warehouse", body: "#0033FF", outline: "#081033", eye: "#070C22", accent: "#F4F2EC", mark: "#F4F2EC" }
-        ],
-        effects: {
-          opacity: { rest: 1, stiffness: 55, damping: 11 },
-          sign: { rest: 0, stiffness: 135, damping: 13 }
-        },
-        outlineMod(pts, t, a) {
-          const k = a.calm ? 0.35 : 1;
-          for (let i = 0; i < pts.length; i++) {
-            const p = pts[i];
-            const dx = p.x;
-            const dy = p.y + 0.36;
-            if (Math.hypot(dx, dy) > 0.47) {
-              const wave = Math.sin(t * 4.5 + i * 0.45) * 0.024 * k;
-              p.x = dx * (1 + wave);
-              p.y = -0.36 + dy * (1 + wave);
-            }
-          }
-        },
-        paintBack(r) {
-          const g = r.g;
-          const R = r.R;
-          const t = r.time;
-          const st = r.actor.state;
-          const signVal = r.actor.fxValue ? r.actor.fxValue("sign") : 0;
-
-          const neck = r.toPx(0, 0.08);
-          const shoulder = r.toPx(0, 0.17);
-          const hip = r.toPx(0, 0.56);
-
-          const isWalking = st === "working" || st === "excited" || st === "celebrate" || st === "flare" || st === "happy";
-          const isSneak = st === "sneak";
-          const speed = isWalking ? 10.5 : isSneak ? 6.0 : 3.2;
-          const swing = Math.sin(t * speed);
-          const sway = Math.sin(t * 3.0) * 0.06 * R;
-
-          const strokeCol = r.palette.outline;
-          const limbW = Math.max(3, 0.064 * R);
-
-          g.save();
-          g.strokeStyle = strokeCol;
-          g.lineWidth = limbW;
-          g.lineCap = "round";
-          g.lineJoin = "round";
-
-          g.beginPath();
-          g.moveTo(neck.x, neck.y);
-          g.lineTo(hip.x, hip.y);
-          g.stroke();
-
-          const legSpread = isSneak ? 0.28 : isWalking ? 0.24 : 0.16;
-          const footY = hip.y + (isSneak ? 0.34 : 0.40) * R;
-          const strideL = isWalking ? swing * 0.2 * R : isSneak ? swing * 0.1 * R : 0;
-          const strideR = -strideL;
-          const liftL = isWalking ? Math.max(0, -swing) * 0.1 * R : 0;
-          const liftR = isWalking ? Math.max(0, swing) * 0.1 * R : 0;
-
-          const kneeL = { x: hip.x - legSpread * 0.58 * R + strideL * 0.5, y: hip.y + 0.21 * R - liftL * 0.5 };
-          const footL = { x: hip.x - legSpread * R + strideL, y: footY - liftL };
-          g.beginPath();
-          g.moveTo(hip.x, hip.y);
-          g.lineTo(kneeL.x, kneeL.y);
-          g.lineTo(footL.x, footL.y);
-          g.lineTo(footL.x - 0.08 * R, footL.y);
-          g.stroke();
-
-          const kneeR = { x: hip.x + legSpread * 0.58 * R + strideR * 0.5, y: hip.y + 0.21 * R - liftR * 0.5 };
-          const footR = { x: hip.x + legSpread * R + strideR, y: footY - liftR };
-          g.beginPath();
-          g.moveTo(hip.x, hip.y);
-          g.lineTo(kneeR.x, kneeR.y);
-          g.lineTo(footR.x, footR.y);
-          g.lineTo(footR.x + 0.08 * R, footR.y);
-          g.stroke();
-
-          let handL, handR, elbowL, elbowR;
-          if (signVal > 0.15) {
-            elbowL = { x: shoulder.x - 0.54 * R, y: shoulder.y - 0.34 * R };
-            handL  = { x: shoulder.x - 0.58 * R * signVal, y: shoulder.y - 0.92 * R };
-            elbowR = { x: shoulder.x + 0.54 * R, y: shoulder.y - 0.34 * R };
-            handR  = { x: shoulder.x + 0.58 * R * signVal, y: shoulder.y - 0.92 * R };
-          } else if (st === "thinking") {
-            elbowL = { x: shoulder.x - 0.28 * R, y: shoulder.y + 0.18 * R };
-            handL  = { x: shoulder.x - 0.16 * R, y: shoulder.y + 0.34 * R };
-            elbowR = { x: shoulder.x + 0.34 * R, y: shoulder.y + 0.12 * R };
-            handR  = { x: shoulder.x + 0.14 * R, y: shoulder.y - 0.06 * R };
-          } else if (st === "wink" || st === "happy" || st === "celebrate") {
-            const wave = Math.sin(t * 14) * 0.1 * R;
-            elbowL = { x: shoulder.x - 0.3 * R, y: shoulder.y + 0.16 * R };
-            handL  = { x: shoulder.x - 0.22 * R, y: shoulder.y + 0.32 * R };
-            elbowR = { x: shoulder.x + 0.32 * R, y: shoulder.y - 0.02 * R };
-            handR  = { x: shoulder.x + 0.44 * R + wave, y: shoulder.y - 0.24 * R };
-          } else {
-            const armSwing = isWalking ? swing * 0.24 * R : Math.sin(t * 2.4) * 0.04 * R;
-            elbowL = { x: shoulder.x - 0.26 * R, y: shoulder.y + 0.16 * R + armSwing * 0.4 };
-            handL  = { x: shoulder.x - 0.34 * R, y: shoulder.y + 0.34 * R + armSwing };
-            elbowR = { x: shoulder.x + 0.26 * R, y: shoulder.y + 0.16 * R - armSwing * 0.4 };
-            handR  = { x: shoulder.x + 0.34 * R, y: shoulder.y + 0.34 * R - armSwing };
-          }
-
-          g.beginPath();
-          g.moveTo(shoulder.x, shoulder.y); g.lineTo(elbowL.x, elbowL.y); g.lineTo(handL.x, handL.y);
-          g.stroke();
-
-          g.beginPath();
-          g.moveTo(shoulder.x, shoulder.y); g.lineTo(elbowR.x, elbowR.y); g.lineTo(handR.x, handR.y);
-          g.stroke();
-
-          const tieTop = { x: neck.x, y: neck.y + 0.03 * R };
-          const tieLen = 0.35 * R;
-          const tieTipX = tieTop.x + sway * 0.85;
-          g.beginPath();
-          g.moveTo(tieTop.x - 0.048 * R, tieTop.y);
-          g.lineTo(tieTop.x + 0.048 * R, tieTop.y);
-          g.lineTo(tieTop.x + 0.032 * R, tieTop.y + 0.07 * R);
-          g.lineTo(tieTipX + 0.078 * R, tieTop.y + tieLen * 0.78);
-          g.lineTo(tieTipX, tieTop.y + tieLen);
-          g.lineTo(tieTipX - 0.078 * R, tieTop.y + tieLen * 0.78);
-          g.lineTo(tieTop.x - 0.032 * R, tieTop.y + 0.07 * R);
-          g.closePath();
-          g.fillStyle = "#0033FF";
-          g.fill();
-          g.lineWidth = Math.max(1.8, 0.028 * R);
-          g.strokeStyle = strokeCol;
-          g.stroke();
-
-          g.restore();
-        },
-        paintBody(r) {
-          const g = r.g;
-          const R = r.R;
-          const c = r.toPx(-0.12, -0.50);
-          g.save();
-          g.beginPath();
-          g.ellipse(c.x, c.y, 0.16 * R, 0.08 * R, -0.45, 0, Math.PI * 2);
-          g.fillStyle = "rgba(255, 255, 255, 0.24)";
-          g.fill();
-          g.restore();
-        },
-        paintFace(r) {
-          const g = r.g;
-          const R = r.R * 0.62;
-          const expr = r.actor.expression;
-          const mouth = r.toPx(0, -0.20);
-          const nose = r.toPx(0, -0.32);
-
-          g.save();
-          g.beginPath();
-          g.moveTo(nose.x - 0.02 * R, nose.y - 0.08 * R);
-          g.lineTo(nose.x - 0.05 * R, nose.y + 0.06 * R);
-          g.lineTo(nose.x + 0.04 * R, nose.y + 0.07 * R);
-          g.strokeStyle = r.palette.outline;
-          g.lineWidth = Math.max(1.8, 0.032 * R);
-          g.lineCap = "round";
-          g.lineJoin = "round";
-          g.stroke();
-
-          const openH = expr === "excited" || expr === "happy" ? 0.29 : 0.23;
-          g.beginPath();
-          g.moveTo(mouth.x - 0.35 * R, mouth.y - 0.05 * R);
-          g.quadraticCurveTo(mouth.x, mouth.y + openH * R, mouth.x + 0.35 * R, mouth.y - 0.05 * R);
-          g.quadraticCurveTo(mouth.x, mouth.y + 0.06 * R, mouth.x - 0.35 * R, mouth.y - 0.05 * R);
-          g.closePath();
-          g.fillStyle = r.palette.eye;
-          g.fill();
-
-          g.beginPath();
-          g.moveTo(mouth.x - 0.27 * R, mouth.y - 0.01 * R);
-          g.quadraticCurveTo(mouth.x, mouth.y + (openH * 0.56) * R, mouth.x + 0.27 * R, mouth.y - 0.01 * R);
-          g.strokeStyle = "#F4F2EC";
-          g.lineWidth = Math.max(2.4, 0.062 * R);
-          g.lineCap = "round";
-          g.stroke();
-
-          g.restore();
-        },
-        sounds: {
-          tap: (s) => blip(s, 520, 780, 0.12, 0.09),
-          hireMe: (s) => {
-            whoosh(s, 220, 960, 0.35, 0.1);
-            chime(s, [76, 83], 0.1, 0.08, 0.25);
-          },
-          sneak: (s) => whoosh(s, 1800, 320, 0.7, 0.08)
-        },
-        actions: {
-          working: variant("working", {
-            enter(a) { a.express("happy"); },
-            tick(a, t, dt) { if (every(t, dt, 0.55)) a.squish(1.2); }
-          }),
-          hireMe: {
-            kind: "once",
-            duration: 4.4,
-            label: label("Hire Me!!", "Hire Me!!"),
-            enter(a) {
-              a.express("excited");
-              a.fx("sign").target = 1;
-              a.hover.target = 0.18;
-            },
-            tick(a, t, dt) {
-              if (at(t, dt, 3.7)) a.fx("sign").target = 0;
-            }
-          },
-          sneak: {
-            kind: "once",
-            duration: 3.0,
-            label: label("Sneak", "Sneak"),
-            enter(a) {
-              a.express("curious");
-              a.lean.target = -0.2;
-            },
-            tick(a, t, dt) {
-              if (at(t, dt, 1.3)) {
-                a.express("wink");
-                a.hop(0.7);
-              }
-            }
-          }
-        },
-        signature: ["hireMe", "sneak"],
-        fidgets: ["look-around", "wiggle"]
-      });
-
-      registerCharacter(alchemistMascot);
-
-      const mascotLayer = document.getElementById("mascotLayer");
-      const mascotWalker = document.getElementById("mascotWalker");
-      const solisWalker = document.getElementById("solisWalker");
-      const mascotHorror = document.getElementById("mascotHorror");
-      const solisHorror = document.getElementById("solisHorror");
-      const roomFooter = document.getElementById("roomFooter");
-
-      if (typeof solisWalker.refresh === "function") solisWalker.refresh();
-      if (typeof solisHorror.refresh === "function") solisHorror.refresh();
-
-      mascotHorror.addEventListener("click", function () {
-        if (typeof solisHorror.play === "function") solisHorror.play("hireMe");
-        if (window.__openWarehouseConnect) window.__openWarehouseConnect();
-      });
-
-      mascotWalker.addEventListener("click", function () {
-        if (typeof solisWalker.play === "function") solisWalker.play("sneak");
-        if (window.__showWarehouseToast) window.__showWarehouseToast("Tap a box to inspect");
-      });
-
-      let dirTimer = null;
-      let walkRaf = null;
-      let cycleStep = 0;
-      let overlayPaused = false;
-
-      function clearDirector() {
-        clearTimeout(dirTimer);
-        cancelAnimationFrame(walkRaf);
-      }
-
-      function hideAllMascots() {
-        mascotWalker.style.opacity = "0";
-        mascotWalker.classList.remove("is-active");
-        mascotHorror.style.opacity = "0";
-        mascotHorror.classList.remove("is-active");
-        mascotHorror.style.transform = "translate3d(0, -108%, 0)";
-      }
-
-      window.__onWarehouseModeChange = function (mode) {
-        clearDirector();
-        hideAllMascots();
-        if (mode === "idle") {
-          dirTimer = setTimeout(nextBehavior, 800);
-        }
-      };
-
-      window.__onWarehouseOverlayOpen = function (isOpen) {
-        overlayPaused = Boolean(isOpen);
-        if (overlayPaused) {
-          clearDirector();
-          hideAllMascots();
-        } else {
-          const mode = window.__getWarehouseMode ? window.__getWarehouseMode() : "idle";
-          if (mode === "idle") {
-            clearDirector();
-            dirTimer = setTimeout(nextBehavior, 900);
-          }
-        }
-      };
-
-      function nextBehavior() {
-        clearDirector();
-        const mode = window.__getWarehouseMode ? window.__getWarehouseMode() : "idle";
-
-        if (overlayPaused || mode !== "idle") {
-          hideAllMascots();
-          dirTimer = setTimeout(nextBehavior, 800);
-          return;
-        }
-
-        const action = cycleStep % 3;
-        cycleStep++;
-        if (action === 0) runCreepyHorrorTop();
-        else if (action === 1) runFloorWalk(14);
-        else runPeekBehindBoxes();
-      }
-
-      function runCreepyHorrorTop() {
-        mascotLayer.style.zIndex = "18";
-        mascotWalker.style.opacity = "0";
-        mascotWalker.classList.remove("is-active");
-
-        mascotHorror.style.transition = "none";
-        mascotHorror.style.opacity = "1";
-        mascotHorror.classList.add("is-active");
-        mascotHorror.style.transform = "translate3d(0, -105%, 0)";
-        void mascotHorror.offsetWidth;
-
-        if (typeof solisHorror.play === "function") solisHorror.play("hireMe");
-
-        mascotHorror.style.transition = "transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease";
-        mascotHorror.style.transform = "translate3d(0, -34%, 0)";
-
-        dirTimer = setTimeout(() => {
-          mascotHorror.style.transition = "transform 0.58s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.32s ease";
-          mascotHorror.style.transform = "translate3d(0, -108%, 0)";
-          mascotHorror.style.opacity = "0";
-          mascotHorror.classList.remove("is-active");
-          dirTimer = setTimeout(nextBehavior, 1200);
-        }, 1900);
-      }
-
-      function runFloorWalk(zIndexLayer) {
-        mascotLayer.style.zIndex = String(zIndexLayer);
-        mascotHorror.style.opacity = "0";
-        mascotHorror.classList.remove("is-active");
-
-        const dir = Math.random() < 0.5 ? 1 : -1;
-        const size = window.innerWidth <= 680 ? 170 : 220;
-        const startX = dir === 1 ? -size - 10 : window.innerWidth + 10;
-        const endX = dir === 1 ? window.innerWidth + 20 : -size - 20;
-        const footerH = roomFooter ? roomFooter.getBoundingClientRect().height : 56;
-        const floorY = window.innerHeight - size - Math.max(40, footerH - 8);
-        const pauseAt = 0.35 + Math.random() * 0.28;
-
-        mascotWalker.style.transition = "none";
-        mascotWalker.style.opacity = "1";
-        mascotWalker.classList.add("is-active");
-        solisWalker.setAttribute("state", "working");
-
-        let progress = 0;
-        let paused = false;
-        let pauseDone = false;
-        let last = performance.now();
-
-        function step(now) {
-          const mode = window.__getWarehouseMode ? window.__getWarehouseMode() : "idle";
-          if (overlayPaused || mode !== "idle") {
-            hideAllMascots();
-            dirTimer = setTimeout(nextBehavior, 900);
-            return;
-          }
-
-          const dt = Math.min(40, now - last) / 1000;
-          last = now;
-
-          if (!paused) {
-            progress += dt * 0.145;
-            const curX = startX + (endX - startX) * progress;
-            mascotWalker.style.transform =
-              "translate3d(" + curX.toFixed(1) + "px, " + floorY.toFixed(1) + "px, 0) scaleX(" + dir + ")";
-
-            if (!pauseDone && progress >= pauseAt) {
-              paused = true;
-              pauseDone = true;
-              solisWalker.setAttribute("state", "thinking");
-              dirTimer = setTimeout(() => {
-                paused = false;
-                solisWalker.setAttribute("state", "working");
-                last = performance.now();
-                walkRaf = requestAnimationFrame(step);
-              }, 1800);
-              return;
-            }
-          }
-
-          if (progress < 1) {
-            walkRaf = requestAnimationFrame(step);
-          } else {
-            mascotWalker.style.opacity = "0";
-            mascotWalker.classList.remove("is-active");
-            dirTimer = setTimeout(nextBehavior, 1400);
-          }
-        }
-
-        walkRaf = requestAnimationFrame(step);
-      }
-
-      function runPeekBehindBoxes() {
-        mascotLayer.style.zIndex = "2";
-        mascotHorror.style.opacity = "0";
-        mascotHorror.classList.remove("is-active");
-
-        const side = Math.random() < 0.5 ? -1 : 1;
-        const cx = window.innerWidth / 2;
-        const peekX = side === -1 ? Math.max(8, cx - 320) : Math.min(window.innerWidth - 220, cx + 110);
-        const peekY = window.innerHeight * 0.28;
-
-        mascotWalker.style.transition = "none";
-        mascotWalker.style.opacity = "0";
-        mascotWalker.classList.add("is-active");
-        mascotWalker.style.transform = "translate3d(" + (peekX - side * 75) + "px, " + peekY + "px, 0) rotate(" + (side * 16) + "deg)";
-        void mascotWalker.offsetWidth;
-
-        if (typeof solisWalker.play === "function") solisWalker.play("sneak");
-
-        mascotWalker.style.transition = "transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease";
-        mascotWalker.style.opacity = "1";
-        mascotWalker.style.transform = "translate3d(" + peekX + "px, " + peekY + "px, 0) rotate(" + (side * 12) + "deg)";
-
-        dirTimer = setTimeout(() => {
-          mascotWalker.style.transform = "translate3d(" + (peekX - side * 80) + "px, " + peekY + "px, 0) rotate(" + (side * 18) + "deg)";
-          mascotWalker.style.opacity = "0";
-          mascotWalker.classList.remove("is-active");
-          dirTimer = setTimeout(nextBehavior, 1500);
-        }, 3000);
-      }
-
-      dirTimer = setTimeout(nextBehavior, 1200);
-    } catch (err) {
-      console.warn("Livelings mascot script unavailable:", err);
-    }
   </script>
 </body>
 </html>
