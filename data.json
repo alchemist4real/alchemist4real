@@ -484,6 +484,22 @@
       "organizer": "Fakultas Kesehatan Masyarakat Universitas Indonesia (FKM UI)",
       "authors": "Anidhita Rahmazayanti (Ketua), Sigit Prambudi, dan Ahmad Muqorrobin",
       "date": "Pendaftaran Gelombang II 30 Jun – 9 Jul 2026"
+    },
+    {
+      "id": "R04",
+      "title": "IIRRM 2026: ML ENDOMETRIOSIS SCREENING",
+      "description": "platform pembelajaran mesin untuk skrining risiko endometriosis dini berbasis gejala di pelayanan primer indonesia",
+      "tags": [
+        "Endometriosis",
+        "Machine Learning",
+        "Primary Care"
+      ],
+      "file_name": "iirrm-2026-ml-endometriosis-screening.md",
+      "competition": "IIRRM Congress 2026 (22nd International Clinical & Scientific Congress for Restorative Reproductive Medicine)",
+      "status": "Abstract Accepted",
+      "organizer": "IIRRM · Orlando, Florida, USA",
+      "authors": "Anggota tim penulis · Ahmad Muqorrobin (Universitas Jenderal Soedirman)",
+      "date": "Diajukan 4 Jun 2026 · Diterima 18 Agu 2026 · Kongres 9-10 Okt 2026"
     }
   ],
   "certificates": [
