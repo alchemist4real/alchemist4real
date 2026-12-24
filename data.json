@@ -394,6 +394,16 @@
       ],
       "link": "https://skilllabpusher-osce-studio.vercel.app",
       "repo_link": "https://github.com/alchemist4real/skilllabpusher"
+    },
+    {
+      "id": "35",
+      "title": "NEVER SAW IT",
+      "description": "open source repository for never-saw-it",
+      "tags": [
+        "TypeScript"
+      ],
+      "link": "https://never-saw-it.vercel.app",
+      "repo_link": "https://github.com/alchemist4real/never-saw-it"
     }
   ],
   "extensions": [
@@ -736,6 +746,16 @@
       ],
       "link": "https://github.com/alchemist4real/soalganjilgenap",
       "repo_link": "https://github.com/alchemist4real/soalganjilgenap"
+    },
+    {
+      "id": "GH-POW",
+      "title": "POWERONMEET",
+      "description": "open source repository for poweronmeet",
+      "tags": [
+        "JavaScript"
+      ],
+      "link": "https://github.com/alchemist4real/poweronmeet",
+      "repo_link": "https://github.com/alchemist4real/poweronmeet"
     }
   ]
 }
