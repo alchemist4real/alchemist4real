@@ -766,6 +766,16 @@
       ],
       "link": "https://github.com/alchemist4real/poweronmeet",
       "repo_link": "https://github.com/alchemist4real/poweronmeet"
+    },
+    {
+      "id": "GH-DUP",
+      "title": "DUPE",
+      "description": "open source repository for dupe",
+      "tags": [
+        "Rust"
+      ],
+      "link": "https://github.com/alchemist4real/dupe",
+      "repo_link": "https://github.com/alchemist4real/dupe"
     }
   ]
 }
